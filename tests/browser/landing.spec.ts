@@ -152,6 +152,7 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   expect(draft).toContain("Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir");
   expect(draft).toContain("\nEstimado parcial: US$200\n");
   expect(draft).toContain("Primer mes: No aplica");
+  expect(draft).toContain("Confirmamos el total después de revisar la ubicación y realizar la visita técnica si aplica.");
   expect(draft).toContain("Kit: Ya disponible");
   expect(draft).toContain("Visita técnica y desplazamiento: Consultar según ubicación");
   expect(draft).toContain("Incluye mano de obra y materiales básicos.");
