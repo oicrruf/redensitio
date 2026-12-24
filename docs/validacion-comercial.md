@@ -4,13 +4,13 @@ Consulta realizada el 24 de diciembre de 2026 UTC. Las cifras del diseño quedan
 
 ## Resultados de AT-298
 
-| Dato | Referencia de Figma | Evidencia comprobada | Decisión pendiente |
+| Dato | Referencia de Figma | Evidencia comprobada | Decisión y pendientes |
 |---|---|---|---|
-| Residencial 100 Mbps | US$45/mes | El catálogo oficial incluye el plan en áreas seleccionadas y pide una dirección para consultar el precio. La ubicación de prueba mostró Max. | Aportar una cotización oficial para el mercado objetivo, o aprobar que se muestre «Consultar por dirección» en lugar de US$45. |
-| Residencial Max | US$70/mes | La consulta de servicio para el Palacio Nacional de El Salvador, 4a Calle Poniente, San Salvador, mostró US$77.01/mes. La cifra se mantuvo al seleccionar el kit Estándar. | Aprobar si se publica el precio observado como ejemplo fechado para esa ubicación, se aporta otra cotización representativa o se muestra «Consultar por dirección». |
-| Itinerante 100 GB | US$55/mes | El catálogo oficial de El Salvador mostró USD 55 al mes. Informa que, consumidos los 100 GB de alta velocidad, continúan los datos a velocidad reducida. | Aprobar mostrar la cifra como referencia pública fechada y sujeta a cambios. |
-| Itinerante Ilimitado | US$105/mes | El catálogo oficial de El Salvador mostró USD 105 al mes. | Aprobar mostrar la cifra como referencia pública fechada y sujeta a cambios. |
-| Fecha del catálogo | 14 de diciembre de 2026 | Corresponde al diseño. La consulta reciente acredita únicamente lo observado el 24 de diciembre UTC. | Aprobar actualizar la fecha o presentar una fuente histórica que respalde la original. |
+| Residencial 100 Mbps | US$45/mes | El catálogo oficial incluye el plan en áreas seleccionadas y pide una dirección para consultar el precio. La ubicación de prueba mostró Max. | Aprobado mostrar «Consultar por dirección». |
+| Residencial Max | US$70/mes | La consulta de servicio para el Palacio Nacional de El Salvador, 4a Calle Poniente, San Salvador, mostró US$77.01/mes. La cifra se mantuvo al seleccionar el kit Estándar. | Aprobado mostrar «Consultar por dirección». |
+| Itinerante 100 GB | US$55/mes | El catálogo oficial de El Salvador mostró USD 55 al mes. Informa que, consumidos los 100 GB de alta velocidad, continúan los datos a velocidad reducida. | Aprobado mostrar la cifra como referencia pública del 24 de diciembre de 2026 UTC. |
+| Itinerante Ilimitado | US$105/mes | El catálogo oficial de El Salvador mostró USD 105 al mes. | Aprobado mostrar la cifra como referencia pública del 24 de diciembre de 2026 UTC. |
+| Fecha del catálogo | 14 de diciembre de 2026 | Corresponde al diseño. La consulta reciente acredita únicamente lo observado el 24 de diciembre UTC. | Aprobado usar la fecha de la consulta oficial de Itinerante, 24 de diciembre de 2026 UTC. |
 | Instalación base | Desde US$200, con kit, mensualidad y materiales aparte | Portada, estimado y borrador usan US$200. | Confirmar monto, qué trabajo cubre, exclusiones, cómo se cotizan materiales y si el precio incluye IVA cuando corresponda. |
 | Cobertura | 14 departamentos | El formulario contiene los 14 departamentos oficiales sin duplicados. | Confirmar dónde instala Red en Sitio y bajo qué condiciones. La cobertura propia y la disponibilidad de Starlink por dirección se verifican por separado. |
 | Garantía y facturación | 90 días por escrito, factura o CCF | El diseño describe cobertura sobre montaje, sellado, cableado y configuración, incluida la visita si corresponde. | Confirmar duración, fecha de inicio, alcance, exclusiones, atención de visitas y cuándo se emite factura o CCF. |
@@ -58,10 +58,14 @@ La consulta oficial residencial mostró un kit Mini a US$100.01 durante la prime
 |---|---|---|
 | Kit propio | El kit figura como «Ya disponible» y no se suma al estimado. | Confirmar si siempre se excluye su compra y si una revisión o reactivación tiene costo aparte. |
 | Kit por comprar o por definir | El valor queda «Por confirmar». | Confirmar quién lo vende, modelos que se cotizarán, importes y vigencia, o autorizar cotizar manualmente. Definir quién paga envío e impuestos. |
-| Primer mes con plan elegido | La mensualidad de referencia aparece por separado y el primer mes queda «Por confirmar». | Confirmar si el cliente paga directamente a Starlink o si Red en Sitio cobra el primer mes en algún caso, y cuándo se considera confirmado. |
+| Primer mes con plan elegido | La mensualidad de Itinerante aparece por separado. Residencial muestra «Consultar por dirección». El primer mes queda «Por confirmar». | Confirmar si el cliente paga directamente a Starlink o si Red en Sitio cobra el primer mes en algún caso, y cuándo se considera confirmado. |
 | Primer mes sin plan o no aplicable | El primer mes queda pendiente. El cálculo admite excluirlo cuando se apruebe la regla. | Confirmar cuándo corresponde «No aplica» y cuándo se debe esperar la selección de plan. |
 | Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Confirmar si la base, materiales o visita requieren revisión incluso cuando los demás importes sean conocidos. Aprobar ejemplos de kit propio y compra, con y sin primer mes, y visita aplicable y no aplicable. |
 | Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. El último paso abre un borrador editable de WhatsApp bajo acción expresa. | Aprobar el flujo, contenido exacto del borrador y destinatario. |
+
+## Aprobación parcial aplicada
+
+El usuario aprobó para AT-298 la consulta por dirección en ambos planes residenciales y las referencias itinerantes de US$55 y US$105 con la fecha de la consulta oficial. El catálogo, el estimado y el borrador usan esa regla. La selección de plan no suma al pago inicial. Las demás decisiones de AT-298 y AT-299 siguen pendientes.
 
 ## Qué desbloquea AT-315
 
