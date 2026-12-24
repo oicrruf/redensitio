@@ -4,17 +4,24 @@ Landing de instalación de Starlink, redes y automatización en El Salvador. La 
 
 ## Vista local
 
-Con Python 3, desde la raíz del repositorio ejecutá:
+Usá la versión de Node indicada en `.nvmrc` y npm. Desde la raíz del repositorio:
 
 ```sh
-python3 -m http.server 4321 --bind 127.0.0.1 --directory src
+npm ci
+npm run dev
 ```
 
-Abrí [la vista local](http://127.0.0.1:4321/). El artefacto de esta etapa es `src/index.html` y se sirve directamente. Comprobá que el primer enlace lleve al contenido al pulsar Tab y Enter, que los fragmentos de la cabecera tengan un destino único y que `#cobertura` lleve al título de Preguntas frecuentes.
+Abrí [la vista local](http://127.0.0.1:4321/). El servidor de Astro actualiza la vista al cambiar el código.
 
-## Propuesta de stack
+## Verificación
 
-Astro con salida estática, TypeScript para la lógica del cotizador y npm con lockfile. La landing puede servirse como HTML estático y cargar JavaScript para el menú y el formulario. Tras acordar el stack, fijar versiones, trasladar esta estructura a la ruta de inicio y documentar los comandos de instalación, validación y build. La estructura de esta rama se puede verificar sin instalar dependencias.
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+El build estático se genera en `dist/`. Comprobá que el primer enlace lleve al contenido con Tab y Enter, que los fragmentos de la cabecera tengan un destino único y que `#cobertura` lleve al título de Preguntas frecuentes.
 
 ## Referencias
 
