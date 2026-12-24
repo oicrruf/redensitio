@@ -19,11 +19,12 @@ export function quoteLineText(line: ReturnType<typeof calculateEstimate>["lines"
   }
 }
 
-export function buildQuoteMessage(quote: Quote, selectionSummary: string): string {
+export function buildQuoteMessage(quote: Quote, selectionSummary: string, locationURL: string | null = null): string {
   const estimate = calculateEstimate(quote);
   return [
     "Hola, quiero cotizar una instalación con Red en Sitio.",
     selectionSummary,
+    ...(locationURL ? [`Punto de referencia: ${locationURL}`] : []),
     "",
     `${estimate.partial ? "Estimado parcial" : "Estimado inicial"}: ${formatUSD(estimate.initialUSD)}`,
     ...Object.keys(quoteLineLabels).map((name) => {

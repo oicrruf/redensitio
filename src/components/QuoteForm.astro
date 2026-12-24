@@ -34,6 +34,13 @@ const initial = calculateEstimate(createInstallationQuote());
               <option value="">Elegí uno</option>
               {departments.map((department) => <option value={department}>{department}</option>)}
             </Select>
+            <fieldset class="location">
+              <legend>Punto de referencia (opcional)</legend>
+              <p class="explanation" id="quote-location-help">Si estás en el lugar, podés agregar tu ubicación al borrador de WhatsApp.</p>
+              <button type="button" class="back" id="quote-locate" aria-describedby="quote-location-help">Usar mi ubicación actual</button>
+              <button type="button" class="back" id="quote-remove-location" hidden>Quitar ubicación</button>
+              <p class="explanation" role="status" data-location-status></p>
+            </fieldset>
             <Button variant="action" type="submit" wide>Continuar</Button>
           </div>
           <div class="fields" data-equipment-panel hidden>
@@ -55,6 +62,9 @@ const initial = calculateEstimate(createInstallationQuote());
           <div data-review-panel class="fields" hidden>
             <h3 tabindex="-1">Revisá tu consulta</h3>
             <p data-review-summary class="explanation"></p>
+            <p class="explanation" data-review-location hidden>
+              Punto de referencia · <a target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+            </p>
             <Button href="#cotizar" target="_blank" variant="action" id="open-whatsapp" wide>Abrir WhatsApp <span aria-hidden="true">→</span></Button>
             <Button variant="action" id="copy-quote">Copiar mensaje</Button>
             <p class="explanation" role="status" data-copy-status></p>
@@ -100,6 +110,11 @@ const initial = calculateEstimate(createInstallationQuote());
       const equipment = this.querySelector<HTMLElement>("[data-equipment-panel]");
       const review = this.querySelector<HTMLElement>("[data-review-panel]");
       const summary = this.querySelector<HTMLElement>("[data-review-summary]");
+      const locate = this.querySelector<HTMLButtonElement>("#quote-locate");
+      const removeLocation = this.querySelector<HTMLButtonElement>("#quote-remove-location");
+      const locationStatus = this.querySelector<HTMLElement>("[data-location-status]");
+      const reviewLocation = this.querySelector<HTMLElement>("[data-review-location]");
+      const locationLink = reviewLocation?.querySelector("a");
       const kit = this.querySelector<HTMLSelectElement>("#quote-equipment");
       const plan = this.querySelector<HTMLSelectElement>("#quote-plan");
       const monthly = this.querySelector<HTMLElement>("[data-monthly]");
@@ -115,10 +130,12 @@ const initial = calculateEstimate(createInstallationQuote());
       const estimateUpdate = this.querySelector<HTMLElement>("[data-estimate-update]");
       const stepNodes = [...this.querySelectorAll(".steps li")];
       if (!form || !property || !department || !propertyPanel || !equipment ||
+          !locate || !removeLocation || !locationStatus || !reviewLocation || !locationLink ||
           !back || !output || !estimateUpdate || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
 
       let quote = createInstallationQuote();
       let message = "";
+      let locationURL: string | null = null;
       const spokenUSD = new Intl.NumberFormat("es-SV", {
         style: "currency", currency: "USD", currencyDisplay: "name",
         minimumFractionDigits: 0, maximumFractionDigits: 2,
@@ -178,6 +195,50 @@ const initial = calculateEstimate(createInstallationQuote());
         return valid && (plan.value === "" || !!selectedPlan);
       };
 
+      locate.addEventListener("click", () => {
+        if (locate.getAttribute("aria-disabled") === "true") return;
+
+        const unavailable = "No pudimos obtener tu ubicación. Podés continuar sin agregarla.";
+        if (!navigator.geolocation) {
+          locationStatus.textContent = unavailable;
+          return;
+        }
+
+        locate.setAttribute("aria-disabled", "true");
+        locationStatus.textContent = "Buscando tu ubicación…";
+        navigator.geolocation.getCurrentPosition(
+          ({ coords }) => {
+            locate.removeAttribute("aria-disabled");
+            if (propertyPanel.hidden) {
+              locationStatus.textContent = "";
+              return;
+            }
+
+            const map = new URL("https://www.google.com/maps/search/");
+            map.searchParams.set("api", "1");
+            map.searchParams.set("query", `${coords.latitude},${coords.longitude}`);
+            locationURL = map.href;
+            locationStatus.textContent = "Ubicación agregada.";
+            removeLocation.hidden = false;
+            if (document.activeElement === locate) removeLocation.focus();
+            locate.hidden = true;
+          },
+          () => {
+            locate.removeAttribute("aria-disabled");
+            locationStatus.textContent = propertyPanel.hidden ? "" : unavailable;
+          },
+          { enableHighAccuracy: true, timeout: 10000 },
+        );
+      });
+
+      removeLocation.addEventListener("click", () => {
+        locationURL = null;
+        locate.hidden = false;
+        locate.focus();
+        removeLocation.hidden = true;
+        locationStatus.textContent = "Ubicación quitada.";
+      });
+
       form.addEventListener("change", (event) => {
         const target = event.target;
         if (target === property) setError(property, false);
@@ -204,7 +265,10 @@ const initial = calculateEstimate(createInstallationQuote());
             findPlan(quote.planId)?.name ?? "Plan por definir",
           ].filter(Boolean).join(" · ");
           summary.textContent = selectionSummary;
-          message = buildQuoteMessage(quote, selectionSummary);
+          reviewLocation.hidden = locationURL === null;
+          if (locationURL) locationLink.href = locationURL;
+          else locationLink.removeAttribute("href");
+          message = buildQuoteMessage(quote, selectionSummary, locationURL);
           whatsapp.href = quoteWhatsAppURL(message);
           messageField.value = message;
           copyStatus.textContent = "";
@@ -259,6 +323,11 @@ const initial = calculateEstimate(createInstallationQuote());
   .fields[hidden] { display: none; }
   .explanation { margin: 0; color: var(--rs-color-secondary); font-size: .9375rem; }
   .back { justify-self: start; min-height: var(--rs-control-44); padding: 0; border: 0; background: none; color: var(--rs-color-link); cursor: pointer; }
+  .location { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .location legend { padding: 0; margin-bottom: var(--rs-space-4); font-weight: 600; color: var(--rs-color-heading); }
+  .location button[aria-disabled="true"] { cursor: wait; }
+  .location button[hidden], [data-review-location][hidden] { display: none; }
+  [data-review-location] a { color: var(--rs-color-link); }
   .sr-only {
     position: absolute;
     inline-size: 1px;

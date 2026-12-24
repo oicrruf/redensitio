@@ -163,3 +163,62 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await expect(quote.locator("[data-review-summary]")).toContainText("Quiero asesoría");
   await expect(quote.locator('[data-amount="kit"]')).toHaveText("Por confirmar");
 });
+
+test("agrega y quita un punto de referencia sin cambiar el estimado", async ({ page, context }) => {
+  await context.setGeolocation({ latitude: 13.6929, longitude: -89.2182 });
+  await context.grantPermissions(["geolocation"]);
+  const external: string[] = [];
+  await context.route(/https:\/\/(www\.google\.com\/maps|wa\.me)/, async (route) => {
+    external.push(route.request().url());
+    await route.abort();
+  });
+  await page.goto("/#cotizar");
+  const quote = page.locator("rs-quote");
+  const locate = quote.getByRole("button", { name: "Usar mi ubicación actual" });
+  const remove = quote.getByRole("button", { name: "Quitar ubicación" });
+  const next = quote.getByRole("button", { name: "Continuar" });
+  const review = quote.getByRole("button", { name: "Revisar cotización" });
+  const map = quote.getByRole("link", { name: "Ver en Google Maps" });
+  const whatsapp = quote.getByRole("link", { name: "Abrir WhatsApp" });
+  await expect(remove).toBeHidden();
+  await locate.focus();
+  await page.keyboard.press("Enter");
+  await expect(remove).toBeFocused();
+  await expect(quote.locator("[data-location-status]")).toHaveText("Ubicación agregada.");
+  await quote.getByLabel("Departamento").selectOption("San Salvador");
+  await next.click();
+  await quote.getByLabel("Kit de Starlink").selectOption("propio");
+  await review.click();
+
+  const mapsURL = "https://www.google.com/maps/search/?api=1&query=13.6929%2C-89.2182";
+  await expect(map).toHaveAttribute("href", mapsURL);
+  const draft = new URL((await whatsapp.getAttribute("href"))!).searchParams.get("text");
+  expect(draft).toContain(`Punto de referencia: ${mapsURL}`);
+  await expect(quote.locator("output")).toHaveText("US$200");
+
+  await quote.getByRole("button", { name: "Editar equipo" }).click();
+  await quote.getByRole("button", { name: "Volver a Propiedad" }).click();
+  await remove.click();
+  await expect(locate).toBeFocused();
+  await next.click();
+  await review.click();
+  await expect(map).toBeHidden();
+  expect(new URL((await whatsapp.getAttribute("href"))!).searchParams.get("text")).not.toContain("Punto de referencia");
+  expect(external).toEqual([]);
+});
+
+test("permite continuar cuando el navegador rechaza el acceso a la ubicación", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.geolocation, "getCurrentPosition", {
+      value: (_success: PositionCallback, failure: PositionErrorCallback) =>
+        failure({ code: 1, message: "denegado", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 }),
+    });
+  });
+  await page.goto("/#cotizar");
+  const quote = page.locator("rs-quote");
+  await quote.getByRole("button", { name: "Usar mi ubicación actual" }).click();
+  await expect(quote.locator("[data-location-status]")).toContainText("Podés continuar sin agregarla.");
+  await quote.getByLabel("Departamento").selectOption("San Salvador");
+  await quote.getByRole("button", { name: "Continuar" }).click();
+  await expect(quote.getByRole("heading", { name: "¿Ya tenés el equipo?" })).toBeFocused();
+});
