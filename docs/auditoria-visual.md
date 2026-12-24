@@ -20,7 +20,7 @@ Se compararon las 12 secciones a 1440 y 390 px con sus nodos de Figma, con las f
 ## Verificación
 
 - Sin desbordamiento horizontal en 320, 390, 768, 1024 y 1440 px. Todas las fotos e iconos de contenido decodificaron y el contraste mínimo medido en el rectángulo de la introducción fue 6.00:1 a 1024 y 10.34:1 a 1440.
-- El enlace de salto, el foco del menú, los enlaces profundos y los errores de Propiedad se verificaron en Chrome. El árbol de accesibilidad expone el error y el nombre del estimado. La validación de voz con un lector de pantalla sigue pendiente.
+- El enlace de salto, el foco del menú, los enlaces profundos y los errores de Propiedad se verificaron en Chrome. En Safari con VoiceOver activado en Ajustes, el error de Departamento quedó expuesto junto al control. En Chromium se verificaron el foco y la región viva del estimado: al cambiar el kit o la mensualidad, el mensaje incluye el desglose incluso cuando el total sigue igual. La validación de las frases pronunciadas por VoiceOver sigue pendiente porque la sesión no pudo capturar audio ni recuperar la frase del panel de subtítulos.
 - Se comprobó reflujo a 720 px de ancho CSS, equivalente a un ancho de 1440 px al 200%, y se revisó con reducción de movimiento habilitada. Las cajas pueden crecer con el texto.
 - Los resultados de tipografía de los controles se conservan en [AT-295](./verificacion-at-295.md). Los importes de Figma y el borrador del cotizador quedan sujetos a AT-298 y AT-299.
 
