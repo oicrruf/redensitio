@@ -65,6 +65,7 @@ const initial = calculateEstimate(createInstallationQuote());
             <p class="explanation" data-review-location hidden>
               Punto de referencia · <a target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
             </p>
+            <p class="explanation">WhatsApp abre tu consulta para que la revisés y la enviés.</p>
             <Button href="#cotizar" target="_blank" variant="action" id="open-whatsapp" wide>Abrir WhatsApp <span aria-hidden="true">→</span></Button>
             <Button variant="action" id="copy-quote">Copiar mensaje</Button>
             <p class="explanation" role="status" data-copy-status></p>
@@ -268,7 +269,7 @@ const initial = calculateEstimate(createInstallationQuote());
           reviewLocation.hidden = locationURL === null;
           if (locationURL) locationLink.href = locationURL;
           else locationLink.removeAttribute("href");
-          message = buildQuoteMessage(quote, selectionSummary, locationURL);
+          message = buildQuoteMessage(selectionSummary, locationURL);
           whatsapp.href = quoteWhatsAppURL(message);
           messageField.value = message;
           copyStatus.textContent = "";
