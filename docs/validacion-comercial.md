@@ -29,7 +29,9 @@ Fuentes de la revisión:
 
 ### Inspección y desplazamiento
 
-Confirmar si el FAQ describe un mismo cargo o dos conceptos distintos. Indicar cuándo se cobra, si es independiente de la instalación o se descuenta del precio, y qué condiciones afectan a cada importe. Si la regla es uniforme por región, basta confirmar la correspondencia y dar una tarifa por zona con sus excepciones. Si cambia por departamento, completar una fila por departamento. US$40 en occidente y US$60 en oriente siguen siendo referencias de Figma.
+- Confirmar cuándo se requiere una visita previa, si tiene costo y cuándo se paga. Definir qué se cobra si el cliente no contrata la instalación y si el importe se abona al precio final cuando contrata.
+- Confirmar si el traslado está incluido en la visita o se cobra por separado. Si es un cargo separado, indicar si aplica al viaje de inspección, al de instalación o a ambos, cuándo se paga y si queda incluido en los US$200 o se suma.
+- Confirmar montos y excepciones para los 14 departamentos, por zona si comparten una regla o por departamento si varían. Podés aprobar «Consultar según ubicación» cuando el importe dependa del caso. US$40 en occidente y US$60 en oriente siguen siendo referencias de Figma.
 
 | Departamento | Zona administrativa | ¿Cuándo aplica? | Importe aprobado |
 |---|---|---|---|
@@ -57,10 +59,10 @@ La consulta oficial residencial mostró un kit Mini a US$100.01 durante la prime
 | Caso | Comportamiento local verificado | Aprobación necesaria |
 |---|---|---|
 | Kit propio | El kit figura como «Ya disponible» y no se suma al estimado. | Confirmar si siempre se excluye su compra y si una revisión o reactivación tiene costo aparte. |
-| Kit por comprar o por definir | El valor queda «Por confirmar». | Confirmar quién lo vende, modelos que se cotizarán, importes y vigencia, o autorizar cotizar manualmente. Definir quién paga envío e impuestos. |
+| Kit por comprar o por definir | El valor queda «Por confirmar». | Confirmar si el cliente compra a Starlink o si Red en Sitio vende o gestiona la compra y cobra por ello. Si el equipo se suma al estimado, definir modelos, precios, vigencia, envío e impuestos, o cotizar manualmente. Confirmar si la asesoría tiene costo y cuándo se cobra. |
 | Mensualidad y primer mes | La mensualidad de Itinerante aparece como referencia. Residencial muestra «Consultar por dirección». El cotizador y el borrador excluyen el primer mes del estimado inicial con cualquier selección de plan. | Aprobado. Cada cliente elige su plan y gestiona el pago con Starlink. |
 | Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Confirmar cuándo queda listo el total, dado que las instalaciones complejas se definen en la visita técnica. Aprobar ejemplos de kit propio y compra, y visita aplicable y no aplicable. |
-| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. El último paso abre un borrador editable de WhatsApp bajo acción expresa. | Aprobar el flujo, contenido exacto del borrador y destinatario. |
+| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El último paso abre el borrador bajo acción expresa. | Aprobar el flujo, contenido exacto del borrador y destinatario. |
 
 ## Aprobación parcial aplicada
 
