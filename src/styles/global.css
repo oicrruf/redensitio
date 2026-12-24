@@ -1,0 +1,108 @@
+@import "./tokens.css";
+
+:root {
+  color-scheme: dark;
+  --page-gutter: var(--rs-space-20);
+  --page-max: 1312px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--rs-color-canvas);
+  color: var(--rs-color-body);
+  font: 1rem / 1.6 "Inter Variable", sans-serif;
+}
+
+a { color: var(--rs-color-link); }
+button, input, select, textarea { font: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--rs-color-focus);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--rs-color-heading);
+  font-family: "Space Grotesk Variable", sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+h1 { font-size: 2.5rem; line-height: 1.05; letter-spacing: -.03em; }
+h2 { font-size: 1.875rem; letter-spacing: -.025em; }
+h3 { font-size: 1.1875rem; }
+
+.brand {
+  color: var(--rs-color-white);
+  font: 600 1.25rem / 1.2 "Outfit Variable", sans-serif;
+}
+
+.container {
+  width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--rs-space-72); }
+.section:nth-child(even) { background: var(--rs-color-surface); }
+.section-heading { margin-block-end: var(--rs-space-28); }
+
+.grid {
+  --grid-min: 240px;
+  --grid-columns: 4;
+  display: grid;
+  gap: var(--rs-space-16);
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+ul.grid { padding: 0; }
+ul.grid > li { list-style: none; }
+.grid > * { min-width: 0; }
+.grid--figures { --grid-min: 300px; --grid-columns: 2; }
+.grid--platforms { --grid-min: 150px; --grid-columns: 2; }
+.grid--three { --grid-columns: 3; }
+
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (width >= 768px) {
+  :root { --page-gutter: var(--rs-space-32); }
+}
+
+@media (width >= 768px) {
+  .grid {
+    --grid-max: calc((100% - (var(--grid-columns) - 1) * var(--rs-space-16)) / var(--grid-columns));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--grid-min), var(--grid-max))), 1fr));
+  }
+}
+
+@media (width < 768px) {
+  .grid--platforms {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(150px, (100% - var(--rs-space-16)) / 2)), 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  :root { --page-gutter: var(--rs-space-64); }
+  h1 { font-size: 4.75rem; line-height: 1.02; letter-spacing: -.035em; }
+  h2 { font-size: 2.75rem; }
+}
+
+/* Control text follows the shared Inter styles, including native form controls. */
+.control-text {
+  font-family: "Inter Variable", sans-serif;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.control-text--step { font-size: .875rem; font-weight: 600; }
+.control-text--action { font-weight: 600; }
+.control-text--cta { font-size: 1.0625rem; font-weight: 600; }
