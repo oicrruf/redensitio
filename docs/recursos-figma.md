@@ -12,6 +12,7 @@ Los archivos se exportaron de las instancias de la landing en Figma. Los vectore
 | cerradura-puerta, cerradura-teclado | 67:2789 / 67:3226 | 480 y 960 px. Figuras 16:9. |
 | plataforma-1 a plataforma-8 | 67:2789 / 67:3226 | Logos de referencia a 192 × 192 px, en orden de exportación. |
 | funcion-1 a funcion-8 | 67:2789 / 67:3226 | Pictogramas SVG. |
+| proceso-recorrido | 67:2950 | Icono SVG de la segunda etapa del proceso. |
 | ayuda-1 a ayuda-4 | 67:2908 / 67:3345 | Pictogramas SVG. |
 | select-chevron | 67:2700 / 67:3137 | Indicador SVG del desplegable. |
 | brand/isotipo-* | 67:2543 / 67:3005 | SVG originales de cabecera, 48 × 41 y 40 × 34. |
