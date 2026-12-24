@@ -24,6 +24,11 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
   });
   expect(checks).toEqual({ unique: true, anchors: true, overflow: false });
 
+  await expect(page.locator("#precios article strong")).toHaveText([
+    "Consultar por dirección", "Consultar por dirección", "US$55", "US$105",
+  ]);
+  await expect(page.locator("#precios time")).toHaveAttribute("datetime", "2026-12-24");
+
   const cover = page.locator("#inicio img");
   await cover.evaluate((img: HTMLImageElement) => img.decode());
   expect(imageRequests).toHaveLength(1);
@@ -112,8 +117,18 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await plan.focus();
   await plan.selectOption("residencial-100");
   await expect(plan).toBeFocused();
-  await expect(estimateUpdate).toContainText(/Mensualidad de referencia: 45 .* al mes/);
-  await expect(quote.locator("[data-monthly]")).toContainText("US$45/mes");
+  await expect(estimateUpdate).toContainText("Mensualidad: Consultar por dirección.");
+  await expect(quote.locator("[data-monthly]")).toHaveText("Mensualidad: Consultar por dirección");
+  await plan.selectOption("residencial-max");
+  await expect(quote.locator("[data-monthly]")).toHaveText("Mensualidad: Consultar por dirección");
+  await review.click();
+  const residentialDraft = new URL((await quote.getByRole("link", { name: "Abrir WhatsApp" }).getAttribute("href"))!).searchParams.get("text");
+  expect(residentialDraft).toContain("Mensualidad: Consultar por dirección");
+  await expect(quote.locator("output")).toHaveText("US$200");
+  await quote.getByRole("button", { name: "Editar equipo" }).click();
+  await plan.selectOption("itinerante-100");
+  await expect(estimateUpdate).toContainText(/Mensualidad de referencia: 55 .* al mes/);
+  await expect(quote.locator("[data-monthly]")).toContainText("US$55/mes");
   await equipment.selectOption("propio");
   await plan.selectOption("");
   await expect(quote.locator('[data-amount="kit"]')).toHaveText("Ya disponible");

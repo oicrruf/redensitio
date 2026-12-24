@@ -86,7 +86,7 @@ const initial = calculateEstimate(createQuote(200));
 <script>
   import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
   import { formatUSD } from "../lib/money";
-  import { findPlan } from "../lib/plans";
+  import { findPlan, priceByAddress } from "../lib/plans";
   import { buildQuoteMessage, quoteLineText, quoteWhatsAppURL } from "../lib/quote-message";
 
   class QuoteForm extends HTMLElement {
@@ -149,15 +149,15 @@ const initial = calculateEstimate(createQuote(200));
         const total = formatUSD(estimate.initialUSD);
         if (output.value !== total) output.value = total;
         kitEstimate.textContent = quoteLineText(estimate.lines.kit);
-        monthly.hidden = estimate.monthlyUSD === null;
+        monthly.hidden = quote.planId === null;
         monthly.textContent = estimate.monthlyUSD === null
-          ? ""
+          ? quote.planId ? `Mensualidad: ${priceByAddress}` : ""
           : `Mensualidad de referencia: ${formatUSD(estimate.monthlyUSD)}/mes`;
 
         if (!announce) return;
         const heading = estimate.partial ? "Estimado parcial" : "Estimado inicial";
         const recurring = estimate.monthlyUSD === null
-          ? "Plan mensual por definir."
+          ? quote.planId ? `Mensualidad: ${priceByAddress}.` : "Plan mensual por definir."
           : `Mensualidad de referencia: ${spokenUSD.format(estimate.monthlyUSD)} al mes.`;
         const announcement = `${heading}: ${spokenUSD.format(estimate.initialUSD)}. Kit: ${quoteLineText(estimate.lines.kit)}. ${recurring}`;
         if (estimateUpdate.textContent !== announcement) estimateUpdate.textContent = announcement;

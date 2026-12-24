@@ -1,6 +1,9 @@
 ---
 import { formatUSD } from "../lib/money";
-import { planReferenceDate, plans } from "../lib/plans";
+import { planReferenceDate, plans, priceByAddress } from "../lib/plans";
+
+const referenceDate = new Intl.DateTimeFormat("es-SV", { dateStyle: "long", timeZone: "UTC" })
+  .format(new Date(planReferenceDate));
 ---
 <section id="precios" class="section plans" tabindex="-1" aria-labelledby="titulo-precios">
   <div class="container">
@@ -10,13 +13,13 @@ import { planReferenceDate, plans } from "../lib/plans";
         <li>
           <article data-plan={id}>
             <h3>{name}</h3>
-            <strong>{formatUSD(monthlyUSD)}</strong>
+            <strong class:list={[monthlyUSD === null && "by-address"]}>{monthlyUSD === null ? priceByAddress : formatUSD(monthlyUSD)}</strong>
             <p>{detail}</p>
           </article>
         </li>
       ))}
     </ul>
-    <p class="reference">Referencia del diseño del <time datetime={planReferenceDate}>14 de diciembre de 2026</time>. Starlink confirma tarifa y disponibilidad según tu dirección.</p>
+    <p class="reference">Tarifas itinerantes consultadas el <time datetime={planReferenceDate}>{referenceDate}</time>. Starlink confirma tarifa y disponibilidad según tu dirección.</p>
   </div>
 </section>
 <style>
@@ -29,6 +32,7 @@ import { planReferenceDate, plans } from "../lib/plans";
   }
   h3 { font: 600 .875rem / 1.4 "Inter Variable", sans-serif; color: var(--rs-color-body); }
   strong { display: block; margin-block: var(--rs-space-8) var(--rs-space-12); font: 700 2.25rem / 1.1 "Space Grotesk Variable", sans-serif; color: var(--rs-color-heading); }
+  .by-address { font-size: 1.25rem; }
   p { margin: 0; font-size: .875rem; color: var(--rs-color-secondary); }
   .reference { margin-top: var(--rs-space-28); font-size: .8125rem; line-height: 1.3; color: var(--rs-color-caption); }
 </style>
