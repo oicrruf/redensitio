@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/outfit";
 import "../styles/global.css";
-import NavLink from "../components/NavLink.astro";
+import Header from "../components/Header.astro";
 import Card from "../components/Card.astro";
 ---
 <!doctype html>
@@ -16,19 +16,9 @@ import Card from "../components/Card.astro";
   </head>
   <body>
     <a class="skip-link" href="#contenido">Ir al contenido</a>
-    <header class="container">
-      <a class="brand" href="#inicio">Red en Sitio</a>
-      <nav aria-label="Principal">
-        <ul>
-          <li><NavLink href="#servicios">Servicios</NavLink></li>
-          <li><NavLink href="#precios">Precios</NavLink></li>
-          <li><NavLink href="#cobertura">Cobertura</NavLink></li>
-          <li><NavLink href="#preguntas">Preguntas</NavLink></li>
-        </ul>
-      </nav>
-    </header>
+    <Header />
     <main id="contenido" tabindex="-1">
-      <section class="section" id="inicio" aria-labelledby="titulo-principal">
+      <section class="section" id="inicio" tabindex="-1" aria-labelledby="titulo-principal">
         <div class="container">
           <h1 id="titulo-principal">Internet donde hoy no llega.</h1>
         </div>
@@ -53,7 +43,7 @@ import Card from "../components/Card.astro";
           </ul>
         </div>
       </section>
-      <section class="section" id="precios" aria-labelledby="titulo-precios">
+      <section class="section" id="precios" tabindex="-1" aria-labelledby="titulo-precios">
         <div class="container">
           <h2 class="section-heading" id="titulo-precios">Mensualidad de Starlink</h2>
           <ul class="grid">
@@ -69,7 +59,7 @@ import Card from "../components/Card.astro";
           <h2 class="section-heading" id="titulo-cotizar">Tu cotización en tres pasos</h2>
         </div>
       </section>
-      <section class="section" id="servicios" aria-labelledby="titulo-servicios">
+      <section class="section" id="servicios" tabindex="-1" aria-labelledby="titulo-servicios">
         <div class="container">
           <h2 class="section-heading" id="titulo-servicios">Además de internet</h2>
           <ul class="grid grid--three">
@@ -115,9 +105,9 @@ import Card from "../components/Card.astro";
           </ol>
         </div>
       </section>
-      <section class="section" id="preguntas" aria-labelledby="cobertura">
+      <section class="section" id="preguntas" tabindex="-1" aria-labelledby="cobertura">
         <div class="container">
-          <h2 class="section-heading" id="cobertura">Preguntas frecuentes</h2>
+          <h2 class="section-heading" id="cobertura" tabindex="-1">Preguntas frecuentes</h2>
         </div>
       </section>
       <section class="section" id="cierre" aria-labelledby="titulo-cierre">
