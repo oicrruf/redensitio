@@ -31,7 +31,7 @@ const features = [
     <ul class="grid grid--figures">
       {finishes.map(({ file, alt, title, detail }) => (
         <li>
-          <Card {title}>
+          <Card {title} surface="surface">
             <Figure slot="media" ratio="16:9">
               <ConceptPhoto {file} {alt} ratio="16:9" sizes="(min-width: 1440px) 648px, (min-width: 1024px) calc((100vw - 144px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 40px)" />
             </Figure>
@@ -48,7 +48,7 @@ const features = [
     <ul class="grid">
       {features.map(({ icon, title, detail }) => (
         <li>
-          <Card {title}>
+          <Card {title} surface="surface">
             <img slot="media" src={`/media/asesoria-${icon}.svg`} alt="" loading="lazy" />
             <p>{detail}</p>
           </Card>
@@ -58,9 +58,9 @@ const features = [
   </div>
 </section>
 <style>
-  .finishes { background: var(--rs-color-surface); }
+  .finishes { background: var(--rs-color-canvas); }
   .advice { background: var(--rs-color-canvas); }
-  .intro { max-width: 780px; margin: 0 0 var(--rs-space-28); }
+  .intro { max-width: 630px; margin: 0 0 var(--rs-space-28); }
   li p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
   .finishes :global(article) { padding: 0; overflow: hidden; }
   .finishes :global(article h3), .finishes li p { margin-inline: var(--rs-space-24); }

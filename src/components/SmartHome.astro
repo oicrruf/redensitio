@@ -26,13 +26,13 @@ const platforms = ["Home Assistant", "Google Home", "Alexa", "Apple Home", "Smar
     <div class="grid grid--figures smart-photos">
       {photos.map(({ file, alt }) => (
         <Figure ratio="16:9">
-          <ConceptPhoto {file} {alt} ratio="16:9" sizes="(min-width: 1440px) 648px, (min-width: 1024px) calc((100vw - 144px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 40px)" />
+          <ConceptPhoto {file} {alt} ratio="16:9" captionBelow sizes="(min-width: 1440px) 648px, (min-width: 1024px) calc((100vw - 144px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 40px)" />
         </Figure>
       ))}
     </div>
     <ul class="grid smart-features">
       {features.map(([title, detail], i) => (
-        <li><Card {title}>
+        <li><Card {title} surface="surface">
           <img slot="media" src={`/media/funcion-${i + 1}.svg`} alt="" loading="lazy" />
           <p>{detail}</p>
         </Card></li>
@@ -52,7 +52,7 @@ const platforms = ["Home Assistant", "Google Home", "Alexa", "Apple Home", "Smar
   </div>
 </section>
 <style>
-  .smart { background: var(--rs-color-surface); }
+  .smart { background: var(--rs-color-canvas); }
   .intro { margin: 0 0 var(--rs-space-28); }
   .smart-features, .smart-platforms { margin-top: var(--rs-space-16); }
   .smart-features p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
@@ -60,17 +60,16 @@ const platforms = ["Home Assistant", "Google Home", "Alexa", "Apple Home", "Smar
   .note:last-child { margin-bottom: 0; }
   .smart-platforms li {
     display: grid;
-    justify-items: center;
-    align-content: start;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
     gap: var(--rs-space-8);
     padding: var(--rs-space-12);
     border: 1px solid var(--rs-color-line);
     border-radius: var(--rs-radius-4);
-    background: var(--rs-color-canvas);
+    background: var(--rs-color-surface);
     font-size: .875rem;
-    text-align: center;
     overflow-wrap: anywhere;
   }
   .smart-platforms img { object-fit: contain; }
-  @media (width >= 768px) { .smart-platforms { --grid-columns: 8; } }
+  @media (width >= 768px) { .smart-platforms { --grid-columns: 4; } }
 </style>
