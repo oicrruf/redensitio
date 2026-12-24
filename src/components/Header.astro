@@ -1,0 +1,118 @@
+---
+import Button from "./Button.astro";
+import NavLink from "./NavLink.astro";
+
+const items = [
+  ["#servicios", "Servicios"],
+  ["#precios", "Precios"],
+  ["#cobertura", "Cobertura"],
+  ["#preguntas", "Preguntas"],
+] as const;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio">
+      <picture>
+        <source media="(min-width: 1024px)" srcset="/brand/isotipo-desktop.svg" />
+        <img src="/brand/isotipo-mobile.svg" alt="" width="40" height="34" />
+      </picture>
+      Red en Sitio
+    </a>
+    <Button id="menu-toggle" variant="icon" controls="site-nav" expanded={false} label="Abrir menú">
+      <span aria-hidden="true">☰</span>
+    </Button>
+    <nav id="site-nav" aria-label="Principal">
+      <ul>
+        {items.map(([href, label]) => <li><NavLink href={href}>{label}</NavLink></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#site-nav");
+  const desktop = matchMedia("(min-width: 1024px)");
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    };
+
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    desktop.addEventListener("change", () => setOpen(false));
+    window.addEventListener("pageshow", () => setOpen(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      toggle.focus();
+    });
+    nav.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || desktop.matches || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      setOpen(false);
+      const destination = document.getElementById(link.hash.slice(1));
+      destination?.focus({ preventScroll: true });
+    });
+  }
+</script>
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    background: var(--rs-color-canvas);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rs-space-12);
+    min-height: var(--rs-space-72);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rs-space-10);
+    font-size: 1.5625rem;
+    letter-spacing: -.01em;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .brand img { display: block; }
+  #menu-toggle { flex-shrink: 0; }
+  #menu-toggle span { font-size: 1.125rem; line-height: 1; }
+
+  nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding-inline: var(--page-gutter);
+    background: var(--rs-color-canvas);
+    border-block-end: 1px solid var(--rs-color-line);
+  }
+
+  :global(#menu-toggle[aria-expanded="false"]) + nav { display: none; }
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  @media (width >= 1024px) {
+    .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
+    .header-inner { min-height: 102px; }
+    .brand { gap: var(--rs-space-12); font-size: 1.875rem; }
+    .brand img { width: auto; height: auto; }
+    :global(#menu-toggle) { display: none; }
+    nav,
+    :global(#menu-toggle[aria-expanded="false"]) + nav {
+      display: block;
+      position: static;
+      padding-inline: var(--rs-space-24);
+      background: var(--rs-overlay-nav);
+      border: 0;
+      border-radius: var(--rs-radius-2);
+      font-size: .875rem;
+    }
+    ul { display: flex; gap: var(--rs-space-36); }
+  }
+</style>
