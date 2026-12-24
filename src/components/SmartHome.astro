@@ -1,0 +1,76 @@
+---
+import Card from "./Card.astro";
+import ConceptPhoto from "./ConceptPhoto.astro";
+import Figure from "./Figure.astro";
+
+const photos = [
+  { file: "cerradura-puerta", alt: "Puerta de una cabaña con cerradura inteligente." },
+  { file: "cerradura-teclado", alt: "Detalle del teclado de una cerradura inteligente." },
+];
+const features = [
+  ["Iluminación", "Encendé, apagá o programá las luces, aunque no estés."],
+  ["Monitoreo de cámaras", "Mirá tu rancho en vivo y recibí avisos de movimiento."],
+  ["Riego", "Programá horarios por zona para jardín o cultivos."],
+  ["Accesos", "Cerraduras y portón con códigos para familia o huéspedes."],
+  ["Clima", "Encendé el aire acondicionado antes de llegar."],
+  ["Sensores", "Avisos de puertas abiertas, humo o fugas de agua."],
+  ["Agua", "Controlá la bomba y el nivel de la cisterna."],
+  ["Todo en un panel", "Home Assistant, Google Home, Alexa o Apple Home."],
+];
+const platforms = ["Home Assistant", "Google Home", "Alexa", "Apple Home", "Smart Life", "Matter", "Samsung SmartThings", "LG ThinQ"];
+---
+<section class="section smart" id="smart" aria-labelledby="titulo-smart">
+  <div class="container">
+    <h2 id="titulo-smart" class="section-heading">Con internet, tu propiedad puede hacer más</h2>
+    <p class="intro">Algunas ideas para automatizarla y controlarla desde donde estés.</p>
+    <div class="grid grid--figures smart-photos">
+      {photos.map(({ file, alt }) => (
+        <Figure ratio="16:9">
+          <ConceptPhoto {file} {alt} ratio="16:9" sizes="(min-width: 1440px) 648px, (min-width: 1024px) calc((100vw - 144px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 40px)" />
+        </Figure>
+      ))}
+    </div>
+    <ul class="grid smart-features">
+      {features.map(([title, detail], i) => (
+        <li><Card {title}>
+          <img slot="media" src={`/media/funcion-${i + 1}.svg`} alt="" loading="lazy" />
+          <p>{detail}</p>
+        </Card></li>
+      ))}
+    </ul>
+    <p class="note">Cada función depende de equipos compatibles y se cotiza según tu propiedad.</p>
+    <h3 id="titulo-plataformas">Compatible con</h3>
+    <ul class="grid grid--platforms smart-platforms" aria-labelledby="titulo-plataformas">
+      {platforms.map((name, i) => (
+        <li>
+          <img src={`/media/plataforma-${i + 1}-192.webp`} alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note">La compatibilidad depende del modelo de cada equipo. Las marcas pertenecen a sus propietarios.</p>
+  </div>
+</section>
+<style>
+  .smart { background: var(--rs-color-surface); }
+  .intro { margin: 0 0 var(--rs-space-28); }
+  .smart-features, .smart-platforms { margin-top: var(--rs-space-16); }
+  .smart-features p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
+  .note { margin-block: var(--rs-space-16) var(--rs-space-28); color: var(--rs-color-caption); font-size: .875rem; }
+  .note:last-child { margin-bottom: 0; }
+  .smart-platforms li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--rs-space-8);
+    padding: var(--rs-space-12);
+    border: 1px solid var(--rs-color-line);
+    border-radius: var(--rs-radius-4);
+    background: var(--rs-color-canvas);
+    font-size: .875rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .smart-platforms img { object-fit: contain; }
+  @media (width >= 768px) { .smart-platforms { --grid-columns: 8; } }
+</style>
