@@ -1,0 +1,32 @@
+---
+import Card from "./Card.astro";
+import ConceptPhoto from "./ConceptPhoto.astro";
+import Figure from "./Figure.astro";
+
+const services = [
+  { title: "Redes Wi‑Fi mesh", detail: "Varios puntos que funcionan como una sola red, para que la señal llegue a habitaciones, terraza y piscina.", file: "wifi-mesh", alt: "Equipos Wi-Fi mesh en dos ambientes de una cabaña." },
+  { title: "Cámaras CCTV", detail: "Accesos y perímetro visibles desde tu celular, con grabación.", file: "camara-porche", alt: "Cámara domo instalada en el porche de una cabaña." },
+  { title: "Electricidad residencial", detail: "Tomacorrientes, puntos de luz y alimentación para los equipos.", file: "tablero-electrico", alt: "Tablero eléctrico montado en una pared de madera." },
+];
+---
+<section class="section services" id="servicios" tabindex="-1" aria-labelledby="titulo-servicios">
+  <div class="container">
+    <h2 class="section-heading" id="titulo-servicios">Además de internet</h2>
+    <ul class="grid grid--three">
+      {services.map(({ title, detail, file, alt }) => (
+        <li>
+          <Card {title} surface="surface">
+            <Figure slot="media">
+              <ConceptPhoto {file} {alt} sizes="(min-width: 1440px) 376px, (min-width: 1024px) calc((100vw - 304px) / 3), (min-width: 768px) calc((100vw - 176px) / 2), calc(100vw - 88px)" />
+            </Figure>
+            <p>{detail}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .services { background: var(--rs-color-canvas); }
+  p { margin: 0; color: var(--rs-color-secondary); font-size: .9375rem; }
+</style>
