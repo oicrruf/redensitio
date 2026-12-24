@@ -5,6 +5,7 @@ import "@fontsource-variable/outfit";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import QuoteForm from "../components/QuoteForm.astro";
 import Card from "../components/Card.astro";
 ---
 <!doctype html>
@@ -51,11 +52,7 @@ import Card from "../components/Card.astro";
           </ul>
         </div>
       </section>
-      <section class="section" id="cotizar" aria-labelledby="titulo-cotizar">
-        <div class="container">
-          <h2 class="section-heading" id="titulo-cotizar">Tu cotización en tres pasos</h2>
-        </div>
-      </section>
+      <QuoteForm />
       <section class="section" id="servicios" tabindex="-1" aria-labelledby="titulo-servicios">
         <div class="container">
           <h2 class="section-heading" id="titulo-servicios">Además de internet</h2>

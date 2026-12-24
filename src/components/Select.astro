@@ -5,10 +5,11 @@ interface Props {
   name?: string;
   help?: string;
   error?: string;
+  validationMessage?: string;
   required?: boolean;
   disabled?: boolean;
 }
-const { id, label, name = id, help, error, required, disabled } = Astro.props;
+const { id, label, name = id, help, error, validationMessage, required, disabled } = Astro.props;
 const describedBy = [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ");
 ---
 <div class="field">
@@ -18,7 +19,7 @@ const describedBy = [help && `${id}-help`, error && `${id}-error`].filter(Boolea
     <slot />
   </select>
   {help && <p id={`${id}-help`}>{help}</p>}
-  {error && <p class="error" id={`${id}-error`}>{error}</p>}
+  {(error || validationMessage) && <p class="error" id={`${id}-error`} hidden={!error}>{error ?? validationMessage}</p>}
 </div>
 <style>
   .field { display: grid; gap: var(--rs-space-8); font-size: .875rem; }
@@ -27,7 +28,10 @@ const describedBy = [help && `${id}-help`, error && `${id}-error`].filter(Boolea
     min-width: 0;
     min-height: var(--rs-control-48);
     padding: var(--rs-space-8) var(--rs-space-16);
-    background: var(--rs-color-canvas);
+    appearance: none;
+    padding-inline-end: var(--rs-space-32);
+    background: var(--rs-color-canvas) url("/media/select-chevron.svg") no-repeat right 10px center;
+    background-size: 12px;
     color: var(--rs-color-heading);
     border: 1px solid var(--rs-color-muted);
     border-radius: var(--rs-radius-2);
