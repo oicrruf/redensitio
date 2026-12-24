@@ -1,0 +1,23 @@
+---
+interface Props { title: string; surface?: "canvas" | "surface"; }
+const { title, surface = "canvas" } = Astro.props;
+---
+<article class:list={["card", surface === "surface" && "card--surface"]}>
+  <slot name="media" />
+  <h3>{title}</h3>
+  <slot />
+</article>
+<style>
+  .card {
+    display: grid;
+    align-content: start;
+    gap: var(--rs-space-12);
+    height: 100%;
+    padding: var(--rs-space-24);
+    border: 1px solid var(--rs-color-line);
+    border-radius: var(--rs-radius-4);
+    background: var(--rs-color-canvas);
+    overflow-wrap: anywhere;
+  }
+  .card--surface { background: var(--rs-color-surface); }
+</style>

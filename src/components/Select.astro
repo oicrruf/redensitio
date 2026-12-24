@@ -1,0 +1,39 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  name?: string;
+  help?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+}
+const { id, label, name = id, help, error, required, disabled } = Astro.props;
+const describedBy = [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ");
+---
+<div class="field">
+  <label for={id}>{label}</label>
+  <select id={id} name={name} class="control-text" required={required} disabled={disabled}
+    aria-describedby={describedBy || undefined} aria-invalid={error ? "true" : undefined}>
+    <slot />
+  </select>
+  {help && <p id={`${id}-help`}>{help}</p>}
+  {error && <p class="error" id={`${id}-error`}>{error}</p>}
+</div>
+<style>
+  .field { display: grid; gap: var(--rs-space-8); font-size: .875rem; }
+  select {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--rs-control-48);
+    padding: var(--rs-space-8) var(--rs-space-16);
+    background: var(--rs-color-canvas);
+    color: var(--rs-color-heading);
+    border: 1px solid var(--rs-color-muted);
+    border-radius: var(--rs-radius-2);
+  }
+  select:disabled { opacity: .45; }
+  select[aria-invalid="true"] { border-color: var(--rs-color-error); }
+  p { margin: 0; color: var(--rs-color-caption); }
+  .error { color: var(--rs-color-error); }
+</style>

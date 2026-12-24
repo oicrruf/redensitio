@@ -3,6 +3,8 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/outfit";
 import "../styles/global.css";
+import NavLink from "../components/NavLink.astro";
+import Card from "../components/Card.astro";
 ---
 <!doctype html>
 <html lang="es-SV">
@@ -18,10 +20,10 @@ import "../styles/global.css";
       <a class="brand" href="#inicio">Red en Sitio</a>
       <nav aria-label="Principal">
         <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#precios">Precios</a></li>
-          <li><a href="#cobertura">Cobertura</a></li>
-          <li><a href="#preguntas">Preguntas</a></li>
+          <li><NavLink href="#servicios">Servicios</NavLink></li>
+          <li><NavLink href="#precios">Precios</NavLink></li>
+          <li><NavLink href="#cobertura">Cobertura</NavLink></li>
+          <li><NavLink href="#preguntas">Preguntas</NavLink></li>
         </ul>
       </nav>
     </header>
@@ -44,10 +46,10 @@ import "../styles/global.css";
         <div class="container">
           <h2 class="section-heading" id="titulo-asesoria">Asesoramiento completo</h2>
           <ul class="grid">
-            <li><h3>Cableado</h3></li>
-            <li><h3>Redes</h3></li>
-            <li><h3>Protección de equipos</h3></li>
-            <li><h3>Optimizar lo que ya tenés</h3></li>
+            <li><Card title="Cableado" /></li>
+            <li><Card title="Redes" /></li>
+            <li><Card title="Protección de equipos" /></li>
+            <li><Card title="Optimizar lo que ya tenés" /></li>
           </ul>
         </div>
       </section>

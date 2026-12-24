@@ -1,0 +1,18 @@
+---
+interface Props { current?: boolean; }
+const { current = false } = Astro.props;
+---
+<li class="step control-text control-text--step" aria-current={current ? "step" : undefined}><slot /></li>
+<style>
+  .step {
+    display: grid;
+    place-items: center;
+    min-block-size: var(--rs-control-44);
+    padding: var(--rs-space-1) var(--rs-space-6);
+    border-block-end: 3px solid var(--rs-color-line);
+    color: var(--rs-color-caption);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .step[aria-current="step"] { border-color: var(--rs-color-body); color: var(--rs-color-heading); }
+</style>
