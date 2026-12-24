@@ -95,3 +95,14 @@ ul.grid > li { list-style: none; }
   h1 { font-size: 4.75rem; line-height: 1.02; letter-spacing: -.035em; }
   h2 { font-size: 2.75rem; }
 }
+
+/* Control text follows the shared Inter styles, including native form controls. */
+.control-text {
+  font-family: "Inter Variable", sans-serif;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.control-text--step { font-size: .875rem; font-weight: 600; }
+.control-text--action { font-weight: 600; }
+.control-text--cta { font-size: 1.0625rem; font-weight: 600; }
