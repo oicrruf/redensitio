@@ -1,0 +1,15 @@
+---
+interface Props { caption?: string; ratio?: "4:3" | "16:9"; }
+const { caption, ratio = "4:3" } = Astro.props;
+---
+<figure>
+  <div class:list={["frame", ratio === "16:9" && "frame--wide"]}><slot /></div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+  figure { margin: 0; }
+  .frame { aspect-ratio: 4 / 3; }
+  .frame--wide { aspect-ratio: 16 / 9; }
+  .frame :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: var(--rs-space-8); color: var(--rs-color-caption); font-size: .875rem; }
+</style>

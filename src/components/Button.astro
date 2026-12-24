@@ -1,0 +1,62 @@
+---
+type Common = {
+  variant?: "cta" | "action" | "icon";
+  wide?: boolean;
+  glass?: boolean;
+  label?: string;
+  controls?: string;
+  expanded?: boolean;
+  id?: string;
+};
+
+type Props = Common & (
+  | { href: string; disabled?: never; type?: never }
+  | { href?: never; disabled?: boolean; type?: "button" | "submit" | "reset" }
+);
+
+const { href, variant = "cta", wide, glass, disabled, type = "button", label, controls, expanded, id } = Astro.props;
+const styles = [
+  "button", "control-text", "control-text--action",
+  variant === "cta" && "control-text--cta",
+  `button--${variant}`, wide && "button--wide", glass && "button--glass",
+];
+---
+{href !== undefined ? (
+  <a id={id} href={href} class:list={styles} aria-label={label}><slot /></a>
+) : (
+  <button id={id} type={type} class:list={styles} disabled={disabled} aria-label={label} aria-controls={controls} aria-expanded={expanded}>
+    <slot />
+  </button>
+)}
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rs-space-10);
+    min-block-size: var(--rs-control-56);
+    max-inline-size: 100%;
+    padding: var(--rs-space-8) var(--rs-space-16);
+    border: 1px solid transparent;
+    border-radius: var(--rs-radius-2);
+    color: var(--rs-color-white);
+    background: var(--rs-overlay-button);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .button--action { min-block-size: var(--rs-control-52); }
+  .button--icon {
+    inline-size: var(--rs-control-44);
+    min-block-size: var(--rs-control-44);
+    padding: 0;
+    background: transparent;
+    border-color: var(--rs-color-strong-line);
+  }
+  .button--wide { inline-size: 100%; }
+  .button--glass { backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%); }
+  .button:not(:disabled):hover { background: var(--rs-overlay-hover); }
+  .button:not(:disabled):active { background: var(--rs-overlay-pressed); }
+  .button:disabled { opacity: .45; cursor: default; }
+</style>

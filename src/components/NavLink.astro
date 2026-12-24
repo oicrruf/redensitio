@@ -1,0 +1,15 @@
+---
+interface Props { href: string; }
+const { href } = Astro.props;
+---
+<a class="nav-link" href={href}><slot /></a>
+<style>
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--rs-control-44);
+    color: var(--rs-color-link);
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--rs-color-white); text-decoration: underline; }
+</style>
