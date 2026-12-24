@@ -2,6 +2,7 @@
 import Button from "./Button.astro";
 import Select from "./Select.astro";
 import Step from "./Step.astro";
+import { formatUSD } from "../lib/money";
 import { calculateEstimate, createQuote } from "../lib/quote";
 
 const departments = [
@@ -11,7 +12,6 @@ const departments = [
 const steps = ["1. Propiedad", "2. Equipo", "3. Enviar"];
 const items = { base: "Instalación base (desde)", kit: "Kit", travel: "Desplazamiento", firstMonth: "Primer mes" };
 const initial = calculateEstimate(createQuote(200));
-const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
 ---
 <section id="cotizar" class="section quote" aria-labelledby="titulo-cotizar">
   <div class="container">
@@ -42,12 +42,12 @@ const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD",
       </div>
       <aside class="estimate" aria-labelledby="estimate-heading">
         <p id="estimate-heading">Estimado parcial</p>
-        <output class="total" aria-live="polite" aria-label="Estimado inicial">{usd.format(initial.initialUSD)}</output>
+        <output class="total" aria-live="polite" aria-label="Estimado inicial">{formatUSD(initial.initialUSD)}</output>
         <dl>
           {Object.entries(initial.lines).map(([key, line]) => (
             <div>
               <dt>{items[key as keyof typeof items]}</dt>
-              <dd data-amount={key}>{line.status === "priced" ? usd.format(line.amountUSD) : "Por confirmar"}</dd>
+              <dd data-amount={key}>{line.status === "priced" ? formatUSD(line.amountUSD) : "Por confirmar"}</dd>
             </div>
           ))}
         </dl>
@@ -58,6 +58,7 @@ const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD",
 </section>
 <script>
   import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
+  import { formatUSD } from "../lib/money";
 
   class QuoteForm extends HTMLElement {
     connectedCallback() {
@@ -72,7 +73,6 @@ const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD",
       if (!form || !property || !department || !propertyPanel || !equipment || !back || !output) return;
 
       let quote = createQuote(200);
-      const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
 
       const setError = (field: HTMLSelectElement, invalid: boolean) => {
         const error = this.querySelector<HTMLElement>(`#${field.id}-error`);
@@ -112,7 +112,7 @@ const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD",
           return;
         }
         quote = updateSelection(quote, { property: propertyValue as Property, department: department.value });
-        const total = usd.format(calculateEstimate(quote).initialUSD);
+        const total = formatUSD(calculateEstimate(quote).initialUSD);
         if (output.value !== total) output.value = total;
         show(1);
         equipment.querySelector("h3")?.focus();

@@ -1,0 +1,34 @@
+---
+import { formatUSD } from "../lib/money";
+import { planReferenceDate, plans } from "../lib/plans";
+---
+<section id="precios" class="section plans" tabindex="-1" aria-labelledby="titulo-precios">
+  <div class="container">
+    <h2 id="titulo-precios" class="section-heading">Mensualidad de Starlink</h2>
+    <ul class="grid">
+      {plans.map(({ id, name, monthlyUSD, detail }) => (
+        <li>
+          <article data-plan={id}>
+            <h3>{name}</h3>
+            <strong>{formatUSD(monthlyUSD)}</strong>
+            <p>{detail}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <p class="reference">Referencia del diseño del <time datetime={planReferenceDate}>14 de diciembre de 2026</time>. Starlink confirma tarifa y disponibilidad según tu dirección.</p>
+  </div>
+</section>
+<style>
+  .plans { background: var(--rs-color-canvas); }
+  article {
+    height: 100%;
+    padding: var(--rs-space-24);
+    border: 1px solid var(--rs-color-line);
+    border-radius: var(--rs-radius-4);
+  }
+  h3 { font: 600 .875rem / 1.4 "Inter Variable", sans-serif; color: var(--rs-color-body); }
+  strong { display: block; margin-block: var(--rs-space-8) var(--rs-space-12); font: 700 2.25rem / 1.1 "Space Grotesk Variable", sans-serif; color: var(--rs-color-heading); }
+  p { margin: 0; font-size: .875rem; color: var(--rs-color-secondary); }
+  .reference { margin-top: var(--rs-space-28); font-size: .8125rem; line-height: 1.3; color: var(--rs-color-caption); }
+</style>
