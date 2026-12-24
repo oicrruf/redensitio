@@ -1,0 +1,25 @@
+<picture class="hero-photo">
+  <source
+    media="(min-width: 1024px)"
+    srcset="/media/portada-escritorio-1280.webp 1280w, /media/portada-escritorio-1536.webp 1536w"
+    sizes="100vw"
+    width="1536"
+    height="1024"
+  />
+  <img
+    src="/media/portada-movil-480.webp"
+    srcset="/media/portada-movil-480.webp 480w, /media/portada-movil-960.webp 960w"
+    sizes="100vw"
+    width="480"
+    height="360"
+    alt="Cabaña de madera entre cafetales, con una antena satelital visible en el techo."
+    fetchpriority="high"
+  />
+</picture>
+<style>
+  .hero-photo { display: block; aspect-ratio: 4 / 3; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (width >= 1024px) {
+    .hero-photo { height: 100%; aspect-ratio: auto; }
+  }
+</style>
