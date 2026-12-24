@@ -1,0 +1,121 @@
+---
+import Button from "./Button.astro";
+import HeroPhoto from "./HeroPhoto.astro";
+
+const guarantees = [
+  { title: "90 días", detail: "Garantía de instalación por escrito", short: "Garantía 90 días" },
+  { title: "14 departamentos", detail: "Cobertura en todo el país", short: "Todo el país" },
+  { title: "Factura o CCF", detail: "Según corresponda", short: "Factura o CCF" },
+  { title: "Wi-Fi · CCTV · Smart Home", detail: "Se cotizan según tu propiedad" },
+];
+---
+<section id="inicio" class="hero" tabindex="-1" aria-labelledby="titulo-principal">
+  <figure class="hero-media">
+    <HeroPhoto />
+    <figcaption class="container"><span>Imagen conceptual</span></figcaption>
+  </figure>
+  <div class="container hero-content">
+    <div class="copy">
+      <p class="eyebrow">Instalación de Starlink en El Salvador</p>
+      <h1 id="titulo-principal">Internet donde hoy no llega.</h1>
+      <p class="intro">Instalamos Starlink y tu red Wi-Fi en casas, ranchos y negocios. Montaje limpio y conexión probada con vos.</p>
+      <div class="actions">
+        <div class="price">
+          <strong>Desde US$200</strong>
+          <p>Instalación. Kit y mensualidad aparte.</p>
+        </div>
+        <Button href="#cotizar" glass>Cotizar por WhatsApp <span aria-hidden="true">→</span></Button>
+      </div>
+    </div>
+    <ul class="guarantees" aria-label="Condiciones del servicio">
+      {guarantees.map(({ title, detail, short }, index) => (
+        <li class:list={[ `proof-${index}`, !short && "desktop-only" ]}>
+          <strong class="long">{title}</strong>
+          <small class="long">{detail}</small>
+          {short && <span class="short">{short}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .hero { position: relative; background: var(--rs-color-canvas); }
+  .hero-media { position: relative; margin: 0; }
+  figcaption {
+    position: absolute;
+    inset: var(--rs-space-12) 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+    font-size: .75rem;
+  }
+  figcaption span {
+    padding: var(--rs-space-2) var(--rs-space-8);
+    border-radius: var(--rs-radius-4);
+    background: var(--rs-overlay-caption);
+    color: var(--rs-color-white);
+  }
+  .hero-content { position: relative; padding-block: var(--rs-space-24) var(--rs-space-56); }
+  .copy { display: grid; gap: var(--rs-space-16); }
+  .copy p { margin: 0; }
+  .eyebrow { font-size: .8125rem; font-weight: 600; }
+  .intro { max-width: 480px; line-height: 1.5; }
+  h1 { max-width: 640px; }
+  .actions { display: grid; gap: var(--rs-space-12); }
+  .price strong { font: 700 1.375rem / 1.2 "Space Grotesk Variable", sans-serif; color: var(--rs-color-heading); }
+  .price p { margin-top: var(--rs-space-6); color: var(--rs-color-caption); font-size: .8125rem; }
+  .guarantees {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--rs-space-8);
+    list-style: none;
+    border-top: 1px solid var(--rs-overlay-divider);
+    margin: var(--rs-space-16) 0 0;
+    padding: var(--rs-space-14) 0 0;
+    font-size: .8125rem;
+    color: var(--rs-color-body);
+  }
+  .long, .desktop-only { display: none; }
+  .proof-1 { order: 2; }
+  @media (1024px <= width < 1200px) {
+    h1 { font-size: 4rem; }
+    .intro { max-width: 370px; }
+  }
+  @media (width >= 1024px) {
+    .hero { min-height: 900px; display: grid; }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(7 10 18 / 85%) 0%, rgb(7 10 18 / 60%) 34%, rgb(7 10 18 / 0%) 55%);
+    }
+    figcaption { inset: auto 0 138px; z-index: 1; }
+    .hero-content {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: var(--rs-space-48);
+      padding-block: 154px var(--rs-space-32);
+    }
+    .copy { align-self: center; gap: var(--rs-space-24); }
+    .intro { font-size: 1.25rem; }
+    .eyebrow::before { content: "●"; margin-inline-end: var(--rs-space-8); }
+    .actions { display: flex; align-items: center; gap: var(--rs-space-24); }
+    .price { order: 1; }
+    .guarantees {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 0;
+      background: var(--rs-overlay-proof);
+    }
+    .guarantees li { display: grid; padding: var(--rs-space-16) var(--rs-space-20); }
+    .guarantees strong { font: 700 1.25rem / 1.2 "Space Grotesk Variable", sans-serif; }
+    .guarantees small { font-size: .875rem; }
+    .long { display: block; }
+    .short { display: none; }
+    .proof-1 { order: 0; }
+  }
+  @media (1024px <= width < 1200px) {
+    figcaption { bottom: 170px; }
+  }
+</style>
