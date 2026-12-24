@@ -1,0 +1,146 @@
+---
+import Button from "./Button.astro";
+import Select from "./Select.astro";
+import Step from "./Step.astro";
+import { calculateEstimate, createQuote } from "../lib/quote";
+
+const departments = [
+  "Ahuachapán", "Cabañas", "Chalatenango", "Cuscatlán", "La Libertad", "La Paz", "La Unión",
+  "Morazán", "San Miguel", "San Salvador", "San Vicente", "Santa Ana", "Sonsonate", "Usulután",
+];
+const steps = ["1. Propiedad", "2. Equipo", "3. Enviar"];
+const items = { base: "Instalación base (desde)", kit: "Kit", travel: "Desplazamiento", firstMonth: "Primer mes" };
+const initial = calculateEstimate(createQuote(200));
+const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+---
+<section id="cotizar" class="section quote" aria-labelledby="titulo-cotizar">
+  <div class="container">
+    <h2 id="titulo-cotizar" class="section-heading">Tu cotización en tres pasos</h2>
+    <rs-quote class="quote-layout">
+      <div>
+        <ol class="steps" aria-label="Pasos de la cotización">
+          {steps.map((step, i) => <Step current={i === 0}>{step}</Step>)}
+        </ol>
+        <form class="quote-form" novalidate>
+          <div class="fields" data-property-panel>
+            <Select id="quote-property" name="property" label="¿Cómo la usás?" required validationMessage="Elegí cómo usás tu propiedad.">
+              <option value="propia">Casa o rancho propio</option>
+              <option value="alojamiento">Alquiler o alojamiento</option>
+              <option value="negocio">Negocio u oficina</option>
+            </Select>
+            <Select id="quote-department" name="department" label="Departamento" required validationMessage="Elegí tu departamento para continuar.">
+              <option value="">Elegí uno</option>
+              {departments.map((department) => <option value={department}>{department}</option>)}
+            </Select>
+            <Button variant="action" type="submit" wide>Continuar</Button>
+          </div>
+          <div data-equipment-panel hidden>
+            <h3 tabindex="-1">Equipo</h3>
+            <Button variant="action" id="quote-back">Volver a Propiedad</Button>
+          </div>
+        </form>
+      </div>
+      <aside class="estimate" aria-labelledby="estimate-heading">
+        <p id="estimate-heading">Estimado parcial</p>
+        <output class="total" aria-live="polite" aria-label="Estimado inicial">{usd.format(initial.initialUSD)}</output>
+        <dl>
+          {Object.entries(initial.lines).map(([key, line]) => (
+            <div>
+              <dt>{items[key as keyof typeof items]}</dt>
+              <dd data-amount={key}>{line.status === "priced" ? usd.format(line.amountUSD) : "Por confirmar"}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="estimate-note">Orientativo. Los materiales se cotizan aparte, según el recorrido.</p>
+      </aside>
+    </rs-quote>
+  </div>
+</section>
+<script>
+  import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
+
+  class QuoteForm extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector("form");
+      const property = this.querySelector<HTMLSelectElement>("#quote-property");
+      const department = this.querySelector<HTMLSelectElement>("#quote-department");
+      const propertyPanel = this.querySelector<HTMLElement>("[data-property-panel]");
+      const equipment = this.querySelector<HTMLElement>("[data-equipment-panel]");
+      const back = this.querySelector("#quote-back");
+      const output = this.querySelector("output");
+      const stepNodes = [...this.querySelectorAll(".steps li")];
+      if (!form || !property || !department || !propertyPanel || !equipment || !back || !output) return;
+
+      let quote = createQuote(200);
+      const usd = new Intl.NumberFormat("es-SV", { style: "currency", currency: "USD", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+
+      const setError = (field: HTMLSelectElement, invalid: boolean) => {
+        const error = this.querySelector<HTMLElement>(`#${field.id}-error`);
+        if (error) error.hidden = !invalid;
+        if (invalid) {
+          field.setAttribute("aria-invalid", "true");
+          if (error) field.setAttribute("aria-describedby", error.id);
+        } else {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        }
+      };
+
+      const show = (index: number) => {
+        propertyPanel.hidden = index !== 0;
+        equipment.hidden = index !== 1;
+        stepNodes.forEach((step, i) => {
+          if (i === index) step.setAttribute("aria-current", "step");
+          else step.removeAttribute("aria-current");
+        });
+      };
+
+      form.addEventListener("change", (event) => {
+        const target = event.target;
+        if (target instanceof HTMLSelectElement && (target === property || target === department)) setError(target, false);
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (propertyPanel.hidden) return;
+        const propertyValue = property.value;
+        const validProperty = propertyValue === "propia" || propertyValue === "alojamiento" || propertyValue === "negocio";
+        const validDepartment = department.value !== "" && [...department.options].some((option) => option.value === department.value);
+        setError(property, !validProperty);
+        setError(department, !validDepartment);
+        if (!validProperty || !validDepartment) {
+          (validProperty ? department : property).focus();
+          return;
+        }
+        quote = updateSelection(quote, { property: propertyValue as Property, department: department.value });
+        const total = usd.format(calculateEstimate(quote).initialUSD);
+        if (output.value !== total) output.value = total;
+        show(1);
+        equipment.querySelector("h3")?.focus();
+      });
+      back.addEventListener("click", () => {
+        show(0);
+        property.focus();
+      });
+    }
+  }
+  customElements.define("rs-quote", QuoteForm);
+</script>
+<style>
+  .quote { background: var(--rs-color-surface); }
+  .quote-layout { display: grid; gap: var(--rs-space-32); }
+  .quote-layout > * { min-width: 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rs-space-8); padding: 0; margin: 0 0 var(--rs-space-24); }
+  .fields { display: grid; gap: var(--rs-space-16); }
+  .fields[hidden] { display: none; }
+  [data-equipment-panel]:not([hidden]) { display: grid; gap: var(--rs-space-16); }
+  .estimate { align-self: start; padding: var(--rs-space-24); border: 1px solid var(--rs-color-line); border-radius: var(--rs-radius-4); background: var(--rs-color-canvas); }
+  .estimate p { margin: 0; color: var(--rs-color-caption); font-size: .875rem; }
+  .estimate .estimate-note { font-size: .75rem; }
+  .total { display: block; margin-block: var(--rs-space-12); color: var(--rs-color-heading); font: 700 2.75rem / 1.15 "Space Grotesk Variable", sans-serif; }
+  dl { margin: 0 0 var(--rs-space-8); }
+  dl div { display: flex; justify-content: space-between; gap: var(--rs-space-12); padding-block: var(--rs-space-10); border-top: 1px solid var(--rs-color-line); font-size: .875rem; }
+  dd { margin: 0; text-align: right; }
+  @media (width >= 1024px) {
+    .quote-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); }
+  }
+</style>
