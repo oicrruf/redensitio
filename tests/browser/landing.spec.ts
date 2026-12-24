@@ -29,6 +29,10 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
   ]);
   await expect(page.locator("#precios time")).toHaveAttribute("datetime", "2026-12-24");
 
+  await expect(page.locator("#inicio")).toContainText("Instalación base US$200");
+  await expect(page.locator("#inicio")).toContainText("Incluye mano de obra y materiales básicos.");
+  await expect(page.locator("#precios")).toContainText("gestionás la mensualidad directamente con Starlink");
+
   const cover = page.locator("#inicio img");
   await cover.evaluate((img: HTMLImageElement) => img.decode());
   expect(imageRequests).toHaveLength(1);
@@ -129,6 +133,8 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await plan.selectOption("itinerante-100");
   await expect(estimateUpdate).toContainText(/Mensualidad de referencia: 55 .* al mes/);
   await expect(quote.locator("[data-monthly]")).toContainText("US$55/mes");
+  await expect(quote.locator('[data-amount="firstMonth"]')).toHaveText("No aplica");
+  await expect(quote.locator("output")).toHaveText("US$200");
   await equipment.selectOption("propio");
   await plan.selectOption("");
   await expect(quote.locator('[data-amount="kit"]')).toHaveText("Ya disponible");
@@ -140,6 +146,10 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   const draft = url.searchParams.get("text")!;
   expect(draft).toContain("Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir");
   expect(draft).toContain("\nEstimado parcial: US$200\n");
+  expect(draft).toContain("Primer mes: No aplica");
+  expect(draft).toContain("Incluye mano de obra y materiales básicos.");
+  expect(draft).toContain("El alcance y el costo de una instalación compleja se definen en la visita técnica.");
+  expect(draft).toContain("gestionás la mensualidad directamente con Starlink");
   expect(url.search).toBe("?text=" + encodeURIComponent(draft));
   expect(external).toHaveLength(0);
   await quote.getByRole("button", { name: "Copiar mensaje" }).click();

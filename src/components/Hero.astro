@@ -1,6 +1,8 @@
 ---
 import Button from "./Button.astro";
 import HeroPhoto from "./HeroPhoto.astro";
+import { formatUSD } from "../lib/money";
+import { baseInstallationUSD, basicInstallationScope } from "../lib/installation";
 
 const guarantees = [
   { title: "90 días", detail: "Garantía de instalación por escrito", short: "Garantía 90 días" },
@@ -21,8 +23,8 @@ const guarantees = [
       <p class="intro">Instalamos Starlink y tu red Wi-Fi en casas, ranchos y negocios. Montaje limpio y conexión probada con vos.</p>
       <div class="actions">
         <div class="price">
-          <strong>Desde US$200</strong>
-          <p>Instalación. Kit y mensualidad aparte.</p>
+          <strong>Instalación base {formatUSD(baseInstallationUSD)}</strong>
+          <p>{basicInstallationScope}</p>
         </div>
         <Button href="#cotizar" glass>Cotizar por WhatsApp <span aria-hidden="true">→</span></Button>
       </div>

@@ -5,14 +5,15 @@ import Step from "./Step.astro";
 import { formatUSD } from "../lib/money";
 import { plans } from "../lib/plans";
 import { quoteLineLabels, quoteLineText } from "../lib/quote-message";
-import { calculateEstimate, createQuote } from "../lib/quote";
+import { calculateEstimate } from "../lib/quote";
+import { basicInstallationScope, complexInstallationScope, createInstallationQuote, subscriptionPayment } from "../lib/installation";
 
 const departments = [
   "Ahuachapán", "Cabañas", "Chalatenango", "Cuscatlán", "La Libertad", "La Paz", "La Unión",
   "Morazán", "San Miguel", "San Salvador", "San Vicente", "Santa Ana", "Sonsonate", "Usulután",
 ];
 const steps = ["1. Propiedad", "2. Equipo", "3. Enviar"];
-const initial = calculateEstimate(createQuote(200));
+const initial = calculateEstimate(createInstallationQuote());
 ---
 <section id="cotizar" class="section quote" aria-labelledby="titulo-cotizar">
   <div class="container">
@@ -47,7 +48,7 @@ const initial = calculateEstimate(createQuote(200));
               <option value="">Por definir</option>
               {plans.map((plan) => <option value={plan.id}>{plan.name}</option>)}
             </Select>
-            <p class="explanation">Si ya tenés kit, no sumamos su compra. Podés pedir asesoría para elegir el plan. Starlink confirma disponibilidad según tu dirección.</p>
+            <p class="explanation">Si ya tenés kit, no sumamos su compra. Podés pedir asesoría para elegir el plan. Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
             <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
             <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
           </div>
@@ -78,13 +79,14 @@ const initial = calculateEstimate(createQuote(200));
         </dl>
         <p class="recurring" hidden data-monthly></p>
         <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-estimate-update></p>
-        <p class="estimate-note">Orientativo. Los materiales se cotizan aparte, según el recorrido.</p>
+        <p class="estimate-note">{basicInstallationScope} {complexInstallationScope} {subscriptionPayment}</p>
       </aside>
     </rs-quote>
   </div>
 </section>
 <script>
-  import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
+  import { calculateEstimate, updateSelection, type Property } from "../lib/quote";
+  import { createInstallationQuote } from "../lib/installation";
   import { formatUSD } from "../lib/money";
   import { findPlan, priceByAddress } from "../lib/plans";
   import { buildQuoteMessage, quoteLineText, quoteWhatsAppURL } from "../lib/quote-message";
@@ -115,7 +117,7 @@ const initial = calculateEstimate(createQuote(200));
       if (!form || !property || !department || !propertyPanel || !equipment ||
           !back || !output || !estimateUpdate || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
 
-      let quote = createQuote(200);
+      let quote = createInstallationQuote();
       let message = "";
       const spokenUSD = new Intl.NumberFormat("es-SV", {
         style: "currency", currency: "USD", currencyDisplay: "name",

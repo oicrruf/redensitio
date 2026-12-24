@@ -1,4 +1,7 @@
 ---
+import { baseInstallationUSD, basicInstallationScope, complexInstallationScope, subscriptionPayment } from "../lib/installation";
+import { formatUSD } from "../lib/money";
+
 const faqs = [
   {
     question: "¿Instalan en mi zona?",
@@ -6,7 +9,11 @@ const faqs = [
   },
   {
     question: "¿Necesito tener el kit?",
-    answer: "No. Te ayudamos a elegirlo y comprarlo. La cuenta y la mensualidad quedan a tu nombre.",
+    answer: `No. Te ayudamos a elegirlo y comprarlo. ${subscriptionPayment}`,
+  },
+  {
+    question: "¿Qué incluye la instalación base?",
+    answer: `La instalación base cuesta ${formatUSD(baseInstallationUSD)}. ${basicInstallationScope} ${complexInstallationScope}`,
   },
   {
     question: "¿Qué cubre la garantía?",
