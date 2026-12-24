@@ -1,0 +1,52 @@
+---
+const faqs = [
+  {
+    question: "¿Instalan en mi zona?",
+    answer: "Sí, en los 14 departamentos. El desplazamiento de inspección suma US$40 en occidente y US$60 en oriente.",
+  },
+  {
+    question: "¿Necesito tener el kit?",
+    answer: "No. Te ayudamos a elegirlo y comprarlo. La cuenta y la mensualidad quedan a tu nombre.",
+  },
+  {
+    question: "¿Qué cubre la garantía?",
+    answer: "90 días desde la entrega documentada. Si la falla se debe al montaje, sellado, cableado o configuración que hicimos, la corregimos sin costo, incluida la visita.",
+  },
+];
+---
+<section class="section faq" id="preguntas" tabindex="-1" aria-labelledby="cobertura">
+  <div class="container faq-inner">
+    <h2 class="section-heading" id="cobertura" tabindex="-1">Preguntas frecuentes</h2>
+    {faqs.map(({ question, answer }, i) => (
+      <details id={i === 0 ? "respuesta-cobertura" : undefined}>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<script>
+  const coverage = document.querySelector<HTMLDetailsElement>("#respuesta-cobertura");
+  if (coverage) {
+    const openFromHash = () => { if (location.hash === "#cobertura") coverage.open = true; };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a[href="#cobertura"]') : null;
+      if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) coverage.open = true;
+    });
+  }
+</script>
+<style>
+  .faq { background: var(--rs-color-canvas); }
+  .faq-inner { max-width: 880px; }
+  details {
+    margin-top: var(--rs-space-12);
+    padding-inline: var(--rs-space-20);
+    border: 1px solid var(--rs-color-line);
+    border-radius: var(--rs-radius-4);
+    background: var(--rs-color-surface);
+  }
+  summary { min-height: var(--rs-control-44); padding-block: var(--rs-space-14); color: var(--rs-color-heading); font-weight: 600; cursor: pointer; }
+  p { margin: 0 0 var(--rs-space-16); color: var(--rs-color-secondary); }
+</style>
