@@ -6,7 +6,7 @@ import { formatUSD } from "../lib/money";
 import { plans } from "../lib/plans";
 import { quoteLineLabels, quoteLineText } from "../lib/quote-message";
 import { calculateEstimate } from "../lib/quote";
-import { basicInstallationScope, complexInstallationScope, createInstallationQuote, subscriptionPayment } from "../lib/installation";
+import { basicInstallationScope, complexInstallationScope, createInstallationQuote, kitPurchase, subscriptionPayment } from "../lib/installation";
 
 const departments = [
   "Ahuachapán", "Cabañas", "Chalatenango", "Cuscatlán", "La Libertad", "La Paz", "La Unión",
@@ -55,7 +55,7 @@ const initial = calculateEstimate(createInstallationQuote());
               <option value="">Por definir</option>
               {plans.map((plan) => <option value={plan.id}>{plan.name}</option>)}
             </Select>
-            <p class="explanation">Si ya tenés kit, no sumamos su compra. Podés pedir asesoría para elegir el plan. Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
+            <p class="explanation">{kitPurchase} Podés cotizar la instalación con o sin equipo propio. Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
             <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
             <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
           </div>
