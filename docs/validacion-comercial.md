@@ -11,7 +11,7 @@ Consulta realizada el 24 de diciembre de 2026 UTC. Las cifras del diseño quedan
 | Itinerante 100 GB | US$55/mes | El catálogo oficial de El Salvador mostró USD 55 al mes. Informa que, consumidos los 100 GB de alta velocidad, continúan los datos a velocidad reducida. | Aprobado mostrar la cifra como referencia pública del 24 de diciembre de 2026 UTC. |
 | Itinerante Ilimitado | US$105/mes | El catálogo oficial de El Salvador mostró USD 105 al mes. | Aprobado mostrar la cifra como referencia pública del 24 de diciembre de 2026 UTC. |
 | Fecha del catálogo | 14 de diciembre de 2026 | Corresponde al diseño. La consulta reciente acredita únicamente lo observado el 24 de diciembre UTC. | Aprobado usar la fecha de la consulta oficial de Itinerante, 24 de diciembre de 2026 UTC. |
-| Instalación base | Desde US$200, con kit, mensualidad y materiales aparte | Portada, estimado y borrador usan US$200. | Aprobado US$200 por mano de obra y materiales básicos. El alcance y el costo de una instalación compleja se definen en la visita técnica. Pendiente confirmar tratamiento del IVA. |
+| Instalación base | Desde US$200, con kit, mensualidad y materiales aparte | La portada y el estimado usan US$200. | Aprobado US$200 por mano de obra y materiales básicos. El alcance y el costo de una instalación compleja se definen en la visita técnica. Pendiente confirmar tratamiento del IVA. |
 | Cobertura | 14 departamentos | El formulario contiene los 14 departamentos oficiales sin duplicados. | Confirmar dónde instala Red en Sitio y bajo qué condiciones. La cobertura propia y la disponibilidad de Starlink por dirección se verifican por separado. |
 | Garantía y facturación | 90 días por escrito, factura o CCF | El diseño describe cobertura sobre montaje, sellado, cableado y configuración, incluida la visita si corresponde. | Confirmar duración, fecha de inicio, alcance, exclusiones, atención de visitas y cuándo se emite factura o CCF. |
 | Contacto y texto legal | +503 7859 0168, cotiza@redensitio.com y aviso de servicio independiente | El pie y el borrador usan el mismo número. Se verificaron formatos y destinos sin enviar comunicaciones. | Confirmar titularidad y uso comercial del número, una dirección de correo operativa y el texto de independencia de Starlink. |
@@ -29,7 +29,7 @@ Fuentes de la revisión:
 
 ### Visita técnica y desplazamiento
 
-Aprobado mostrar «Consultar según ubicación» para la visita técnica y el desplazamiento en cualquier departamento. La FAQ, el cotizador y el borrador usan el mismo criterio. El importe se confirma para cada ubicación y el estimado permanece parcial mientras ese importe esté pendiente. Los US$40 y US$60 del diseño anterior se retiraron de la presentación.
+Aprobado mostrar «Consultar según ubicación» para la visita técnica y el desplazamiento en cualquier departamento. La FAQ y el cotizador usan el mismo criterio. El importe se confirma para cada ubicación y el estimado permanece parcial mientras ese importe esté pendiente. Los US$40 y US$60 del diseño anterior se retiraron de la presentación.
 
 ### Kit, mensualidad y borrador
 
@@ -39,13 +39,13 @@ La consulta oficial residencial mostró un kit Mini a US$100.01 durante la prime
 |---|---|---|
 | Kit propio | El kit figura como «Ya disponible» y no se suma al estimado. | Aprobado cotizar con equipo propio. Cualquier servicio adicional se confirma según el caso. |
 | Kit por comprar o por definir | El equipo figura como «Precio según Starlink». | Aprobado cotizar la instalación sin equipo propio. El cliente compra el kit directamente con Starlink y el importe de compra queda fuera del estimado de Red en Sitio. |
-| Mensualidad y primer mes | La mensualidad de Itinerante aparece como referencia. Residencial muestra «Consultar por dirección». El cotizador y el borrador excluyen el primer mes del estimado inicial con cualquier selección de plan. | Aprobado. Cada cliente elige su plan y gestiona el pago con Starlink. |
+| Mensualidad y primer mes | La mensualidad de Itinerante aparece como referencia. Residencial muestra «Consultar por dirección». El cotizador excluye el primer mes del estimado inicial con cualquier selección de plan. | Aprobado. Cada cliente elige su plan y gestiona el pago con Starlink. |
 | Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Aprobado confirmar el total después de revisar la ubicación y realizar la visita técnica si aplica. Queda pendiente la aprobación del borrador y del destinatario. |
-| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El último paso abre el borrador bajo acción expresa. | Aprobar el contenido exacto del borrador y el destinatario configurado, +503 7859 0168. |
+| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El último paso abre una consulta editable escrita desde la perspectiva del cliente. Incluye las selecciones y el punto de referencia si se agregó. El estimado y las condiciones comerciales quedan en el cotizador. | Aprobar el contenido exacto del borrador y el destinatario configurado, +503 7859 0168. |
 
 ## Aprobación parcial aplicada
 
-El usuario aprobó para AT-298 la consulta por dirección en ambos planes residenciales y las referencias itinerantes de US$55 y US$105 con la fecha de la consulta oficial. El usuario también confirmó que la base de US$200 incluye mano de obra y materiales básicos y que el alcance y costo de las instalaciones complejas se definen en la visita técnica. Para AT-299 confirmó que cada cliente elige su plan y gestiona su mensualidad con Starlink. El cotizador y el borrador excluyen el primer mes del estimado inicial.
+El usuario aprobó para AT-298 la consulta por dirección en ambos planes residenciales y las referencias itinerantes de US$55 y US$105 con la fecha de la consulta oficial. El usuario también confirmó que la base de US$200 incluye mano de obra y materiales básicos y que el alcance y costo de las instalaciones complejas se definen en la visita técnica. Para AT-299 confirmó que cada cliente elige su plan y gestiona su mensualidad con Starlink. El cotizador excluye el primer mes del estimado inicial.
 
 ## Qué desbloquea AT-315
 

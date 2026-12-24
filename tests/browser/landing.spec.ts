@@ -129,10 +129,12 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await expect(quote.locator("[data-monthly]")).toHaveText("Mensualidad: Consultar por dirección");
   await review.click();
   const residentialDraft = new URL((await quote.getByRole("link", { name: "Abrir WhatsApp" }).getAttribute("href"))!).searchParams.get("text");
-  expect(residentialDraft).toContain("Mensualidad: Consultar por dirección");
-  expect(residentialDraft).toContain("Kit: Precio según Starlink");
-  expect(residentialDraft).toContain("Si necesitás un kit, lo comprás directamente con Starlink.");
-  expect(residentialDraft).toContain("Visita técnica y desplazamiento: Consultar según ubicación");
+  expect(residentialDraft).toBe([
+    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    "Casa o rancho propio · Santa Ana · Necesito comprarlo · Residencial Max",
+  ].join("\n"));
+  await expect(quote.locator('[data-amount="kit"]')).toHaveText("Precio según Starlink");
+  await expect(quote.locator('[data-amount="travel"]')).toHaveText("Consultar según ubicación");
   await expect(quote.locator("output")).toHaveText("US$200");
   await quote.getByRole("button", { name: "Editar equipo" }).click();
   await plan.selectOption("itinerante-100");
@@ -149,15 +151,12 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   const whatsapp = quote.getByRole("link", { name: "Abrir WhatsApp" });
   const url = new URL((await whatsapp.getAttribute("href"))!);
   const draft = url.searchParams.get("text")!;
-  expect(draft).toContain("Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir");
-  expect(draft).toContain("\nEstimado parcial: US$200\n");
-  expect(draft).toContain("Primer mes: No aplica");
-  expect(draft).toContain("Confirmamos el total después de revisar la ubicación y realizar la visita técnica si aplica.");
-  expect(draft).toContain("Kit: Ya disponible");
-  expect(draft).toContain("Visita técnica y desplazamiento: Consultar según ubicación");
-  expect(draft).toContain("Incluye mano de obra y materiales básicos.");
-  expect(draft).toContain("El alcance y el costo de una instalación compleja se definen en la visita técnica.");
-  expect(draft).toContain("gestionás la mensualidad directamente con Starlink");
+  expect(draft).toBe([
+    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    "Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir",
+  ].join("\n"));
+  await expect(quote.getByText("WhatsApp abre tu consulta para que la revisés y la enviés.")).toBeVisible();
+  await expect(quote.locator(".estimate")).toContainText("Confirmamos el total después de revisar la ubicación y realizar la visita técnica si aplica.");
   expect(url.search).toBe("?text=" + encodeURIComponent(draft));
   expect(external).toHaveLength(0);
   await quote.getByRole("button", { name: "Copiar mensaje" }).click();
