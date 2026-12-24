@@ -1,5 +1,6 @@
 ---
 import { formatUSD } from "../lib/money";
+import { subscriptionPayment } from "../lib/installation";
 import { planReferenceDate, plans, priceByAddress } from "../lib/plans";
 
 const referenceDate = new Intl.DateTimeFormat("es-SV", { dateStyle: "long", timeZone: "UTC" })
@@ -19,7 +20,7 @@ const referenceDate = new Intl.DateTimeFormat("es-SV", { dateStyle: "long", time
         </li>
       ))}
     </ul>
-    <p class="reference">Tarifas itinerantes consultadas el <time datetime={planReferenceDate}>{referenceDate}</time>. Starlink confirma tarifa y disponibilidad según tu dirección.</p>
+    <p class="reference">Tarifas itinerantes consultadas el <time datetime={planReferenceDate}>{referenceDate}</time>. Starlink confirma tarifa y disponibilidad según tu dirección. {subscriptionPayment}</p>
   </div>
 </section>
 <style>

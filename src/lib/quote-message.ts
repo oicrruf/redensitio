@@ -1,9 +1,10 @@
 import { formatUSD } from "./money";
+import { basicInstallationScope, complexInstallationScope, subscriptionPayment } from "./installation";
 import { priceByAddress } from "./plans";
 import { calculateEstimate, type Quote } from "./quote";
 
 export const quoteLineLabels = {
-  base: "Instalación base (desde)",
+  base: "Instalación base",
   kit: "Kit",
   travel: "Desplazamiento",
   firstMonth: "Primer mes",
@@ -32,7 +33,9 @@ export function buildQuoteMessage(quote: Quote, selectionSummary: string): strin
     ...(estimate.monthlyUSD !== null
       ? [`Mensualidad de referencia: ${formatUSD(estimate.monthlyUSD)}/mes`]
       : quote.planId ? [`Mensualidad: ${priceByAddress}`] : []),
-    "Orientativo. Los materiales se cotizan aparte, según el recorrido.",
+    basicInstallationScope,
+    complexInstallationScope,
+    subscriptionPayment,
   ].join("\n");
 }
 
