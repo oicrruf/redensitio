@@ -10,11 +10,11 @@ type Common = {
 };
 
 type Props = Common & (
-  | { href: string; disabled?: never; type?: never }
-  | { href?: never; disabled?: boolean; type?: "button" | "submit" | "reset" }
+  | { href: string; target?: "_blank"; disabled?: never; type?: never }
+  | { href?: never; target?: never; disabled?: boolean; type?: "button" | "submit" | "reset" }
 );
 
-const { href, variant = "cta", wide, glass, disabled, type = "button", label, controls, expanded, id } = Astro.props;
+const { href, target, variant = "cta", wide, glass, disabled, type = "button", label, controls, expanded, id } = Astro.props;
 const styles = [
   "button", "control-text", "control-text--action",
   variant === "cta" && "control-text--cta",
@@ -22,7 +22,7 @@ const styles = [
 ];
 ---
 {href !== undefined ? (
-  <a id={id} href={href} class:list={styles} aria-label={label}><slot /></a>
+  <a id={id} href={href} target={target} rel={target ? "noopener noreferrer" : undefined} class:list={styles} aria-label={label}><slot /></a>
 ) : (
   <button id={id} type={type} class:list={styles} disabled={disabled} aria-label={label} aria-controls={controls} aria-expanded={expanded}>
     <slot />

@@ -1,0 +1,38 @@
+import { formatUSD } from "./money";
+import { calculateEstimate, type Quote } from "./quote";
+
+export const quoteLineLabels = {
+  base: "Instalación base (desde)",
+  kit: "Kit",
+  travel: "Desplazamiento",
+  firstMonth: "Primer mes",
+};
+
+export function quoteLineText(line: ReturnType<typeof calculateEstimate>["lines"][keyof typeof quoteLineLabels]): string {
+  switch (line.status) {
+    case "priced": return formatUSD(line.amountUSD);
+    case "available": return "Ya disponible";
+    case "excluded": return "No aplica";
+    case "pending": return "Por confirmar";
+  }
+}
+
+export function buildQuoteMessage(quote: Quote, selectionSummary: string): string {
+  const estimate = calculateEstimate(quote);
+  return [
+    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    selectionSummary,
+    "",
+    `${estimate.partial ? "Estimado parcial" : "Estimado inicial"}: ${formatUSD(estimate.initialUSD)}`,
+    ...Object.keys(quoteLineLabels).map((name) => {
+      const key = name as keyof typeof quoteLineLabels;
+      return `${quoteLineLabels[key]}: ${quoteLineText(estimate.lines[key])}`;
+    }),
+    ...(estimate.monthlyUSD === null ? [] : [`Mensualidad de referencia: ${formatUSD(estimate.monthlyUSD)}/mes`]),
+    "Orientativo. Los materiales se cotizan aparte, según el recorrido.",
+  ].join("\n");
+}
+
+export function quoteWhatsAppURL(message: string): string {
+  return `https://wa.me/50378590168?text=${encodeURIComponent(message)}`;
+}

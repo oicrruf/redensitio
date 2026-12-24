@@ -4,6 +4,7 @@ import Select from "./Select.astro";
 import Step from "./Step.astro";
 import { formatUSD } from "../lib/money";
 import { plans } from "../lib/plans";
+import { quoteLineLabels, quoteLineText } from "../lib/quote-message";
 import { calculateEstimate, createQuote } from "../lib/quote";
 
 const departments = [
@@ -11,7 +12,6 @@ const departments = [
   "Morazán", "San Miguel", "San Salvador", "San Vicente", "Santa Ana", "Sonsonate", "Usulután",
 ];
 const steps = ["1. Propiedad", "2. Equipo", "3. Enviar"];
-const items = { base: "Instalación base (desde)", kit: "Kit", travel: "Desplazamiento", firstMonth: "Primer mes" };
 const initial = calculateEstimate(createQuote(200));
 ---
 <section id="cotizar" class="section quote" aria-labelledby="titulo-cotizar">
@@ -54,6 +54,13 @@ const initial = calculateEstimate(createQuote(200));
           <div data-review-panel class="fields" hidden>
             <h3 tabindex="-1">Revisá tu consulta</h3>
             <p data-review-summary class="explanation"></p>
+            <Button href="#cotizar" target="_blank" variant="action" id="open-whatsapp" wide>Abrir WhatsApp <span aria-hidden="true">→</span></Button>
+            <Button variant="action" id="copy-quote">Copiar mensaje</Button>
+            <p class="explanation" role="status" data-copy-status></p>
+            <div data-copy-fallback hidden>
+              <label for="quote-message">Mensaje para copiar</label>
+              <textarea id="quote-message" rows="8" readonly></textarea>
+            </div>
             <button type="button" class="back" id="quote-edit">← Editar equipo</button>
           </div>
         </form>
@@ -64,8 +71,8 @@ const initial = calculateEstimate(createQuote(200));
         <dl>
           {Object.entries(initial.lines).map(([key, line]) => (
             <div>
-              <dt>{items[key as keyof typeof items]}</dt>
-              <dd data-amount={key}>{line.status === "priced" ? formatUSD(line.amountUSD) : "Por confirmar"}</dd>
+              <dt>{quoteLineLabels[key as keyof typeof quoteLineLabels]}</dt>
+              <dd data-amount={key}>{quoteLineText(line)}</dd>
             </div>
           ))}
         </dl>
@@ -79,6 +86,7 @@ const initial = calculateEstimate(createQuote(200));
   import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
   import { formatUSD } from "../lib/money";
   import { findPlan } from "../lib/plans";
+  import { buildQuoteMessage, quoteLineText, quoteWhatsAppURL } from "../lib/quote-message";
 
   class QuoteForm extends HTMLElement {
     connectedCallback() {
@@ -94,13 +102,19 @@ const initial = calculateEstimate(createQuote(200));
       const monthly = this.querySelector<HTMLElement>("[data-monthly]");
       const kitEstimate = this.querySelector<HTMLElement>("[data-amount=kit]");
       const edit = this.querySelector("#quote-edit");
+      const whatsapp = this.querySelector<HTMLAnchorElement>("#open-whatsapp");
+      const copy = this.querySelector<HTMLButtonElement>("#copy-quote");
+      const copyStatus = this.querySelector<HTMLElement>("[data-copy-status]");
+      const copyFallback = this.querySelector<HTMLElement>("[data-copy-fallback]");
+      const messageField = this.querySelector<HTMLTextAreaElement>("#quote-message");
       const back = this.querySelector("#quote-back");
       const output = this.querySelector("output");
       const stepNodes = [...this.querySelectorAll(".steps li")];
       if (!form || !property || !department || !propertyPanel || !equipment ||
-          !back || !output || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit) return;
+          !back || !output || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
 
       let quote = createQuote(200);
+      let message = "";
 
       const setError = (field: HTMLSelectElement, invalid: boolean) => {
         const error = this.querySelector<HTMLElement>(`#${field.id}-error`);
@@ -128,7 +142,7 @@ const initial = calculateEstimate(createQuote(200));
         const estimate = calculateEstimate(quote);
         const total = formatUSD(estimate.initialUSD);
         if (output.value !== total) output.value = total;
-        kitEstimate.textContent = estimate.lines.kit.status === "available" ? "Ya disponible" : "Por confirmar";
+        kitEstimate.textContent = quoteLineText(estimate.lines.kit);
         monthly.hidden = estimate.monthlyUSD === null;
         monthly.textContent = estimate.monthlyUSD === null
           ? ""
@@ -167,12 +181,18 @@ const initial = calculateEstimate(createQuote(200));
             else plan.focus();
             return;
           }
-          summary.textContent = [
+          const selectionSummary = [
             property.selectedOptions[0]?.textContent,
             quote.department,
             kit.selectedOptions[0]?.textContent,
             findPlan(quote.planId)?.name ?? "Plan por definir",
           ].filter(Boolean).join(" · ");
+          summary.textContent = selectionSummary;
+          message = buildQuoteMessage(quote, selectionSummary);
+          whatsapp.href = quoteWhatsAppURL(message);
+          messageField.value = message;
+          copyStatus.textContent = "";
+          copyFallback.hidden = true;
           show(2);
           review.querySelector("h3")?.focus();
           return;
@@ -190,6 +210,17 @@ const initial = calculateEstimate(createQuote(200));
         refresh();
         show(1);
         equipment.querySelector("h3")?.focus();
+      });
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(message);
+          copyStatus.textContent = "Mensaje copiado.";
+        } catch {
+          copyFallback.hidden = false;
+          copyStatus.textContent = "Seleccioná y copiá el mensaje.";
+          messageField.focus();
+          messageField.select();
+        }
       });
       edit.addEventListener("click", () => {
         show(1);
@@ -212,6 +243,17 @@ const initial = calculateEstimate(createQuote(200));
   .fields[hidden] { display: none; }
   .explanation { margin: 0; color: var(--rs-color-secondary); font-size: .9375rem; }
   .back { justify-self: start; min-height: var(--rs-control-44); padding: 0; border: 0; background: none; color: var(--rs-color-link); cursor: pointer; }
+  [data-copy-status]:empty { margin: 0; display: none; }
+  textarea {
+    display: block;
+    width: 100%;
+    padding: var(--rs-space-12);
+    color: var(--rs-color-body);
+    background: var(--rs-color-canvas);
+    border: 1px solid var(--rs-color-strong-line);
+    border-radius: var(--rs-radius-4);
+    resize: vertical;
+  }
   .estimate .recurring { margin-bottom: var(--rs-space-8); }
   .estimate { align-self: start; padding: var(--rs-space-24); border: 1px solid var(--rs-color-line); border-radius: var(--rs-radius-4); background: var(--rs-color-canvas); }
   .estimate p { margin: 0; color: var(--rs-color-caption); font-size: .875rem; }
