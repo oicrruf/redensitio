@@ -22,7 +22,7 @@ export function quoteLineText(line: ReturnType<typeof calculateEstimate>["lines"
 
 export function buildQuoteMessage(selectionSummary: string, locationURL: string | null = null): string {
   return [
-    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    "Hola, quisiera solicitar una inspección para instalar Starlink.",
     selectionSummary,
     ...(locationURL ? [`Punto de referencia: ${locationURL}`] : []),
   ].join("\n");

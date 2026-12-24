@@ -130,7 +130,7 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await review.click();
   const residentialDraft = new URL((await quote.getByRole("link", { name: "Abrir WhatsApp" }).getAttribute("href"))!).searchParams.get("text");
   expect(residentialDraft).toBe([
-    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    "Hola, quisiera solicitar una inspección para instalar Starlink.",
     "Casa o rancho propio · Santa Ana · Necesito comprarlo · Residencial Max",
   ].join("\n"));
   await expect(quote.locator('[data-amount="kit"]')).toHaveText("Precio según Starlink");
@@ -152,10 +152,10 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   const url = new URL((await whatsapp.getAttribute("href"))!);
   const draft = url.searchParams.get("text")!;
   expect(draft).toBe([
-    "Hola, quiero cotizar una instalación con Red en Sitio.",
+    "Hola, quisiera solicitar una inspección para instalar Starlink.",
     "Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir",
   ].join("\n"));
-  await expect(quote.getByText("WhatsApp abre tu consulta para que la revisés y la enviés.")).toBeVisible();
+  await expect(quote.getByText("Revisá tu solicitud de inspección en WhatsApp antes de enviarla.")).toBeVisible();
   await expect(quote.locator(".estimate")).toContainText("Confirmamos el total después de revisar la ubicación y realizar la visita técnica si aplica.");
   expect(url.search).toBe("?text=" + encodeURIComponent(draft));
   expect(external).toHaveLength(0);
