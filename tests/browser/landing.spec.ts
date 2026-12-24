@@ -1,0 +1,133 @@
+import { expect, test } from "@playwright/test";
+
+test("sirve la landing estática con un DOM, imágenes adaptables y enlaces válidos", async ({ page, viewport }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  const imageRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/media/portada-")) imageRequests.push(request.url());
+  });
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Red en Sitio.*Starlink/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-SV");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("meta[name=description]")).toHaveCount(1);
+  const checks = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const ids = [...document.querySelectorAll("[id]")].map((node) => node.id);
+    return {
+      unique: new Set(ids).size === ids.length,
+      anchors: [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].every((a) => ids.includes(a.hash.slice(1))),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    };
+  });
+  expect(checks).toEqual({ unique: true, anchors: true, overflow: false });
+
+  const cover = page.locator("#inicio img");
+  await cover.evaluate((img: HTMLImageElement) => img.decode());
+  expect(imageRequests).toHaveLength(1);
+  expect(imageRequests[0]).toContain(viewport!.width < 1024 ? "portada-movil-" : "portada-escritorio-");
+  for (const image of await page.locator("main img[loading=lazy]").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+    await expect(image).toHaveAttribute("alt");
+  }
+  await expect(page.locator('#pie a[href^="mailto:"]')).toHaveAttribute("href", "mailto:cotiza@redensitio.com");
+  await expect(page.locator('#pie a[href^="https://wa.me/"]')).toHaveAttribute("href", "https://wa.me/50378590168");
+  expect(errors).toEqual([]);
+});
+
+test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas", async ({ page, viewport }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Ir al contenido" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  const menu = page.getByRole("button", { name: "Abrir menú" });
+  if (viewport!.width < 1024) {
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "Cerrar menú" })).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await menu.tap();
+  }
+  await page.getByRole("link", { name: "Cobertura", exact: true }).click();
+  await expect(page).toHaveURL(/#cobertura$/);
+  const details = page.locator("#preguntas details");
+  await expect(details.first()).toHaveAttribute("open", "");
+  await details.nth(1).locator("summary").focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#preguntas details[open]")).toHaveCount(2);
+  await page.locator("#cierre").getByRole("link", { name: /Cotizar por WhatsApp/ }).click();
+  await expect(page).toHaveURL(/#cotizar$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#cobertura$/);
+  await expect(details.first()).toHaveAttribute("open", "");
+});
+
+test("recorre departamentos y conserva la cotización al editar o copiar", async ({ page, context }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async () => { throw new Error("denegado"); } },
+    });
+  });
+  const external: string[] = [];
+  await context.route("https://wa.me/**", async (route) => {
+    external.push(route.request().url());
+    await route.abort();
+  });
+  await page.goto("/#cotizar");
+  const quote = page.locator("rs-quote");
+  const next = quote.getByRole("button", { name: "Continuar" });
+  const department = quote.getByLabel("Departamento");
+  const equipment = quote.getByLabel("Kit de Starlink");
+  const plan = quote.getByLabel("Plan mensual (opcional)");
+  const review = quote.getByRole("button", { name: "Revisar cotización" });
+  await next.click();
+  await expect(department).toBeFocused();
+  await expect(department).toHaveAttribute("aria-describedby", "quote-department-error");
+  const departments = await department.locator("option").evaluateAll((options) =>
+    options.map((option) => (option as HTMLOptionElement).value).filter(Boolean),
+  );
+  expect(new Set(departments).size).toBe(14);
+  for (const name of departments) {
+    await department.selectOption(name);
+    await next.click();
+    await expect(quote.locator('[data-amount="travel"]')).toHaveText("Por confirmar");
+    await quote.getByRole("button", { name: "Volver a Propiedad" }).click();
+    await expect(department).toHaveValue(name);
+  }
+  await department.selectOption("Santa Ana");
+  await next.click();
+  await review.click();
+  await expect(equipment).toBeFocused();
+  await expect(plan).toHaveValue("");
+  await equipment.selectOption("compra");
+  await plan.selectOption("residencial-100");
+  await expect(quote.locator("[data-monthly]")).toContainText("US$45/mes");
+  await equipment.selectOption("propio");
+  await plan.selectOption("");
+  await expect(quote.locator('[data-amount="kit"]')).toHaveText("Ya disponible");
+  await expect(quote.locator("output")).toHaveText("US$200");
+  await review.click();
+  const whatsapp = quote.getByRole("link", { name: "Abrir WhatsApp" });
+  const url = new URL((await whatsapp.getAttribute("href"))!);
+  const draft = url.searchParams.get("text")!;
+  expect(draft).toContain("Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir");
+  expect(draft).toContain("\nEstimado parcial: US$200\n");
+  expect(url.search).toBe("?text=" + encodeURIComponent(draft));
+  expect(external).toHaveLength(0);
+  await quote.getByRole("button", { name: "Copiar mensaje" }).click();
+  await expect(quote.getByLabel("Mensaje para copiar")).toHaveValue(draft);
+  await whatsapp.click();
+  await expect.poll(() => external.length).toBe(1);
+  await quote.getByRole("button", { name: "Editar equipo" }).click();
+  await expect(equipment).toHaveValue("propio");
+  await equipment.selectOption("asesoria");
+  await review.click();
+  await expect(quote.locator("[data-review-summary]")).toContainText("Quiero asesoría");
+  await expect(quote.locator('[data-amount="kit"]')).toHaveText("Por confirmar");
+});

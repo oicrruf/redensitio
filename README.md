@@ -1,6 +1,6 @@
 # Red en Sitio
 
-Landing de instalación de Starlink, redes y automatización en El Salvador. La primera entrega de [AT-290](https://linear.app/oicrruf/issue/AT-290) fija el orden y la estructura semántica de la página.
+Landing de instalación de Starlink, redes y automatización en El Salvador. Incluye la portada, los servicios y un cotizador que prepara una consulta para WhatsApp. Los importes son referencias pendientes de validación comercial.
 
 ## Vista local
 
@@ -16,12 +16,22 @@ Abrí [la vista local](http://127.0.0.1:4321/). El servidor de Astro actualiza l
 ## Verificación
 
 ```sh
+npm test
 npm run check
 npm run build
 npm run preview
 ```
 
 El build estático se genera en `dist/`. Comprobá que el primer enlace lleve al contenido con Tab y Enter, que los fragmentos de la cabecera tengan un destino único y que `#cobertura` lleve al título de Preguntas frecuentes.
+
+Las pruebas de navegador cubren 390 y 1440 px sobre el build estático. Instalá Chromium de Playwright una vez y ejecutá:
+
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
+
+El servidor de pruebas usa 127.0.0.1:4322, separado de la vista de desarrollo. WhatsApp se intercepta durante la prueba del borrador.
 
 ## Referencias
 
