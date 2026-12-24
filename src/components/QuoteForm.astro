@@ -3,6 +3,7 @@ import Button from "./Button.astro";
 import Select from "./Select.astro";
 import Step from "./Step.astro";
 import { formatUSD } from "../lib/money";
+import { plans } from "../lib/plans";
 import { calculateEstimate, createQuote } from "../lib/quote";
 
 const departments = [
@@ -34,9 +35,26 @@ const initial = calculateEstimate(createQuote(200));
             </Select>
             <Button variant="action" type="submit" wide>Continuar</Button>
           </div>
-          <div data-equipment-panel hidden>
-            <h3 tabindex="-1">Equipo</h3>
-            <Button variant="action" id="quote-back">Volver a Propiedad</Button>
+          <div class="fields" data-equipment-panel hidden>
+            <h3 tabindex="-1">¿Ya tenés el equipo?</h3>
+            <Select id="quote-equipment" name="equipment" label="Kit de Starlink" required validationMessage="Elegí una opción para el kit.">
+              <option value="">Elegí uno</option>
+              <option value="propio">Ya tengo el kit</option>
+              <option value="compra">Necesito comprarlo</option>
+              <option value="asesoria">Quiero asesoría</option>
+            </Select>
+            <Select id="quote-plan" name="plan" label="Plan mensual (opcional)">
+              <option value="">Por definir</option>
+              {plans.map((plan) => <option value={plan.id}>{plan.name}</option>)}
+            </Select>
+            <p class="explanation">Si ya tenés kit, no sumamos su compra. Podés pedir asesoría para elegir el plan. Starlink confirma disponibilidad según tu dirección.</p>
+            <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
+            <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
+          </div>
+          <div data-review-panel class="fields" hidden>
+            <h3 tabindex="-1">Revisá tu consulta</h3>
+            <p data-review-summary class="explanation"></p>
+            <button type="button" class="back" id="quote-edit">← Editar equipo</button>
           </div>
         </form>
       </div>
@@ -51,6 +69,7 @@ const initial = calculateEstimate(createQuote(200));
             </div>
           ))}
         </dl>
+        <p class="recurring" hidden data-monthly></p>
         <p class="estimate-note">Orientativo. Los materiales se cotizan aparte, según el recorrido.</p>
       </aside>
     </rs-quote>
@@ -59,6 +78,7 @@ const initial = calculateEstimate(createQuote(200));
 <script>
   import { calculateEstimate, createQuote, updateSelection, type Property } from "../lib/quote";
   import { formatUSD } from "../lib/money";
+  import { findPlan } from "../lib/plans";
 
   class QuoteForm extends HTMLElement {
     connectedCallback() {
@@ -67,10 +87,18 @@ const initial = calculateEstimate(createQuote(200));
       const department = this.querySelector<HTMLSelectElement>("#quote-department");
       const propertyPanel = this.querySelector<HTMLElement>("[data-property-panel]");
       const equipment = this.querySelector<HTMLElement>("[data-equipment-panel]");
+      const review = this.querySelector<HTMLElement>("[data-review-panel]");
+      const summary = this.querySelector<HTMLElement>("[data-review-summary]");
+      const kit = this.querySelector<HTMLSelectElement>("#quote-equipment");
+      const plan = this.querySelector<HTMLSelectElement>("#quote-plan");
+      const monthly = this.querySelector<HTMLElement>("[data-monthly]");
+      const kitEstimate = this.querySelector<HTMLElement>("[data-amount=kit]");
+      const edit = this.querySelector("#quote-edit");
       const back = this.querySelector("#quote-back");
       const output = this.querySelector("output");
       const stepNodes = [...this.querySelectorAll(".steps li")];
-      if (!form || !property || !department || !propertyPanel || !equipment || !back || !output) return;
+      if (!form || !property || !department || !propertyPanel || !equipment ||
+          !back || !output || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit) return;
 
       let quote = createQuote(200);
 
@@ -89,19 +117,66 @@ const initial = calculateEstimate(createQuote(200));
       const show = (index: number) => {
         propertyPanel.hidden = index !== 0;
         equipment.hidden = index !== 1;
+        review.hidden = index !== 2;
         stepNodes.forEach((step, i) => {
           if (i === index) step.setAttribute("aria-current", "step");
           else step.removeAttribute("aria-current");
         });
       };
 
+      const refresh = () => {
+        const estimate = calculateEstimate(quote);
+        const total = formatUSD(estimate.initialUSD);
+        if (output.value !== total) output.value = total;
+        kitEstimate.textContent = estimate.lines.kit.status === "available" ? "Ya disponible" : "Por confirmar";
+        monthly.hidden = estimate.monthlyUSD === null;
+        monthly.textContent = estimate.monthlyUSD === null
+          ? ""
+          : `Mensualidad de referencia: ${formatUSD(estimate.monthlyUSD)}/mes`;
+      };
+
+      const updateEquipment = () => {
+        const selection = kit.value;
+        const selectedPlan = findPlan(plan.value);
+        const valid = selection === "propio" || selection === "compra" || selection === "asesoria";
+        quote = updateSelection(quote, {
+          equipment: valid ? selection : null,
+          planId: selectedPlan?.id ?? null,
+        });
+        quote = { ...quote, monthlyUSD: selectedPlan?.monthlyUSD ?? null };
+        refresh();
+        return valid && (plan.value === "" || !!selectedPlan);
+      };
+
       form.addEventListener("change", (event) => {
         const target = event.target;
-        if (target instanceof HTMLSelectElement && (target === property || target === department)) setError(target, false);
+        if (target === property) setError(property, false);
+        if (target === department) setError(department, false);
+        if (target === kit || target === plan) {
+          setError(kit, false);
+          updateEquipment();
+        }
       });
+
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        if (propertyPanel.hidden) return;
+        if (propertyPanel.hidden) {
+          if (equipment.hidden) return;
+          if (!updateEquipment()) {
+            if (!quote.equipment) { setError(kit, true); kit.focus(); }
+            else plan.focus();
+            return;
+          }
+          summary.textContent = [
+            property.selectedOptions[0]?.textContent,
+            quote.department,
+            kit.selectedOptions[0]?.textContent,
+            findPlan(quote.planId)?.name ?? "Plan por definir",
+          ].filter(Boolean).join(" · ");
+          show(2);
+          review.querySelector("h3")?.focus();
+          return;
+        }
         const propertyValue = property.value;
         const validProperty = propertyValue === "propia" || propertyValue === "alojamiento" || propertyValue === "negocio";
         const validDepartment = department.value !== "" && [...department.options].some((option) => option.value === department.value);
@@ -112,10 +187,13 @@ const initial = calculateEstimate(createQuote(200));
           return;
         }
         quote = updateSelection(quote, { property: propertyValue as Property, department: department.value });
-        const total = formatUSD(calculateEstimate(quote).initialUSD);
-        if (output.value !== total) output.value = total;
+        refresh();
         show(1);
         equipment.querySelector("h3")?.focus();
+      });
+      edit.addEventListener("click", () => {
+        show(1);
+        kit.focus();
       });
       back.addEventListener("click", () => {
         show(0);
@@ -132,7 +210,9 @@ const initial = calculateEstimate(createQuote(200));
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rs-space-8); padding: 0; margin: 0 0 var(--rs-space-24); }
   .fields { display: grid; gap: var(--rs-space-16); }
   .fields[hidden] { display: none; }
-  [data-equipment-panel]:not([hidden]) { display: grid; gap: var(--rs-space-16); }
+  .explanation { margin: 0; color: var(--rs-color-secondary); font-size: .9375rem; }
+  .back { justify-self: start; min-height: var(--rs-control-44); padding: 0; border: 0; background: none; color: var(--rs-color-link); cursor: pointer; }
+  .estimate .recurring { margin-bottom: var(--rs-space-8); }
   .estimate { align-self: start; padding: var(--rs-space-24); border: 1px solid var(--rs-color-line); border-radius: var(--rs-radius-4); background: var(--rs-color-canvas); }
   .estimate p { margin: 0; color: var(--rs-color-caption); font-size: .875rem; }
   .estimate .estimate-note { font-size: .75rem; }
