@@ -4,13 +4,14 @@ interface Props {
   alt: string;
   ratio?: "4:3" | "16:9";
   sizes: string;
+  captionBelow?: boolean;
 }
 
-const { file, alt, ratio = "4:3", sizes } = Astro.props;
+const { file, alt, ratio = "4:3", sizes, captionBelow } = Astro.props;
 const width = 960;
 const height = ratio === "4:3" ? 720 : 540;
 ---
-<div class="concept">
+<div class:list={["concept", captionBelow && "caption-below"]}>
   <img
     src={`/media/${file}-480.webp`}
     srcset={`/media/${file}-480.webp 480w, /media/${file}-960.webp 960w`}
@@ -24,8 +25,8 @@ const height = ratio === "4:3" ? 720 : 540;
   <span>Imagen conceptual</span>
 </div>
 <style>
-  .concept { position: relative; height: 100%; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--rs-radius-4); }
+  .concept { position: relative; }
+  img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--rs-radius-4); }
   span {
     position: absolute;
     inset: auto var(--rs-space-8) var(--rs-space-8) auto;
@@ -35,4 +36,8 @@ const height = ratio === "4:3" ? 720 : 540;
     border-radius: var(--rs-radius-2);
     font-size: .6875rem;
   }
+  @media (width < 768px) {
+    span { position: static; display: block; padding: 0; background: none; color: var(--rs-color-caption); }
+  }
+  .caption-below span { position: static; display: block; padding: 0; background: none; color: var(--rs-color-caption); }
 </style>

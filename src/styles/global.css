@@ -46,7 +46,6 @@ h3 { font-size: 1.1875rem; }
 }
 
 .section { padding-block: var(--rs-space-72); }
-.section:nth-child(even) { background: var(--rs-color-surface); }
 .section-heading { margin-block-end: var(--rs-space-28); }
 
 .grid {

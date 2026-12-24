@@ -20,7 +20,7 @@ const process = [
     <p class="intro">Te ayudamos a hacer tu casa inteligente, aunque no hayás contratado tu internet con nosotros.</p>
     <ol class="grid" role="list">
       {advice.map(([title, detail], i) => (
-        <li><Card title={`${i + 1}. ${title}`}>
+        <li><Card title={`${i + 1}. ${title}`} surface="surface">
           <img slot="media" src={`/media/ayuda-${i + 1}.svg`} alt="" loading="lazy" />
           <p>{detail}</p>
         </Card></li>
@@ -35,7 +35,7 @@ const process = [
     <h2 class="section-heading" id="titulo-proceso">Cómo trabajamos</h2>
     <ol class="grid grid--three" role="list">
       {process.map(({ icon, title, detail }, i) => (
-        <li><Card title={`${i + 1}. ${title}`}>
+        <li><Card title={`${i + 1}. ${title}`} surface="surface">
           <img slot="media" src={`/media/${icon}.svg`} alt="" loading="lazy" />
           <p>{detail}</p>
         </Card></li>
@@ -45,9 +45,9 @@ const process = [
 </section>
 <style>
   .help { background: var(--rs-color-canvas); }
-  .process { background: var(--rs-color-surface); }
+  .process { background: var(--rs-color-canvas); }
   ol { list-style: none; padding: 0; }
-  .intro { margin: 0 0 var(--rs-space-28); }
+  .intro { max-width: 620px; margin: 0 0 var(--rs-space-28); }
   li p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
-  .note { margin-block: var(--rs-space-16) var(--rs-space-24); color: var(--rs-color-caption); font-size: .875rem; }
+  .note { max-width: 660px; margin-block: var(--rs-space-16) var(--rs-space-24); color: var(--rs-color-caption); font-size: .875rem; }
 </style>
