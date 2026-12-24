@@ -15,6 +15,7 @@ Los archivos se exportaron de las instancias de la landing en Figma. Los vectore
 | proceso-recorrido | 67:2950 | Icono SVG de la segunda etapa del proceso. |
 | ayuda-1 a ayuda-4 | 67:2908 / 67:3345 | Pictogramas SVG. |
 | select-chevron | 67:2700 / 67:3137 | Indicador SVG del desplegable. |
+| contacto-whatsapp, contacto-mail | 62:405 / 67:3446 | Iconos SVG de contacto del pie. |
 | brand/isotipo-* | 67:2543 / 67:3005 | SVG originales de cabecera, 48 × 41 y 40 × 34. |
 
 En las secciones que consuman estos archivos, conservar «Imagen conceptual» cuando esté en Figma. Reservar las dimensiones, usar carga diferida para las fotos debajo de la portada y describir el contenido informativo. Los pictogramas y logos adyacentes a su texto pueden tener alt vacío. La portada es el único recurso con prioridad alta.

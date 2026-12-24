@@ -1,0 +1,53 @@
+---
+import NavLink from "./NavLink.astro";
+
+const serviceLinks = [
+  ["#inicio", "Internet Starlink"],
+  ["#servicios", "Wi-Fi, cámaras y electricidad"],
+  ["#smart", "Smart Home"],
+  ["#preguntas", "Preguntas frecuentes"],
+];
+---
+
+<footer id="pie" aria-labelledby="titulo-pie">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2 id="titulo-pie" class="brand">
+          <a href="#inicio"><img src="/brand/isotipo-desktop.svg" alt="" width="48" height="41" loading="lazy" /> Red en Sitio</a>
+        </h2>
+        <p>Internet, redes y casa inteligente donde estés. Instalación en El Salvador.</p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <h3 id="footer-services">Servicios</h3>
+        <ul>{serviceLinks.map(([href, text]) => <li><NavLink {href}>{text}</NavLink></li>)}</ul>
+      </nav>
+      <div>
+        <h3>Contacto</h3>
+        <ul class="contact">
+          <li><a href="https://wa.me/50378590168"><img src="/media/contacto-whatsapp.svg" alt="" width="18" height="18" loading="lazy" /> WhatsApp +503 7859 0168</a></li>
+          <li><a href="mailto:cotiza@redensitio.com"><img src="/media/contacto-mail.svg" alt="" width="18" height="18" loading="lazy" /> cotiza@redensitio.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Red en Sitio · Servicio independiente de instalación, sin afiliación con Starlink · El Salvador</p>
+  </div>
+</footer>
+<style>
+  footer { background: var(--rs-color-canvas); padding-block: var(--rs-space-56) var(--rs-space-24); }
+  .footer-grid { display: grid; gap: var(--rs-space-28); }
+  .footer-grid > * { min-width: 0; }
+  h3 { margin-bottom: var(--rs-space-8); }
+  p { color: var(--rs-color-caption); font-size: .9375rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .brand a, .contact a { display: inline-flex; align-items: center; gap: var(--rs-space-10); }
+  .brand a { font-size: 1.5625rem; color: var(--rs-color-white); }
+  .contact a { min-height: var(--rs-control-44); overflow-wrap: anywhere; }
+  .contact img { flex-shrink: 0; }
+  .legal { margin: var(--rs-space-28) 0 0; padding-top: var(--rs-space-16); border-top: 1px solid var(--rs-color-line); font-size: .8125rem; }
+  @media (width >= 768px) {
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+</style>

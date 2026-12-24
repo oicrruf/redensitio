@@ -11,6 +11,8 @@ import Services from "../components/Services.astro";
 import SmartHome from "../components/SmartHome.astro";
 import ServiceProcess from "../components/ServiceProcess.astro";
 import Questions from "../components/Questions.astro";
+import ContactFooter from "../components/ContactFooter.astro";
+import ContactCallout from "../components/ContactCallout.astro";
 import Installation from "../components/Installation.astro";
 ---
 <!doctype html>
@@ -33,14 +35,8 @@ import Installation from "../components/Installation.astro";
       <SmartHome />
       <ServiceProcess />
       <Questions />
-      <section class="section" id="cierre" aria-labelledby="titulo-cierre">
-        <div class="container">
-          <h2 class="section-heading" id="titulo-cierre">¿Listo para conectar tu propiedad?</h2>
-        </div>
-      </section>
+      <ContactCallout />
     </main>
-    <footer class="container section" id="pie" aria-labelledby="titulo-pie">
-      <h2 id="titulo-pie">Red en Sitio</h2>
-    </footer>
+    <ContactFooter />
   </body>
 </html>
