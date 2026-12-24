@@ -31,6 +31,6 @@ Se compararon las 12 secciones a 1440 y 390 px con sus nodos de Figma, con las f
 | [AT-298](https://linear.app/oicrruf/issue/AT-298) | Confirmar dominio, contacto, cobertura, condiciones de servicio, garantía y tarifas con fecha de vigencia. Verificar permisos de imágenes y logos. |
 | [AT-299](https://linear.app/oicrruf/issue/AT-299) | Confirmar tarifa y condición de inspección por departamento, costo del kit, tratamiento del primer mes y aprobación del flujo de revisión. El cotizador mantiene esos conceptos pendientes. |
 | [AT-313](https://linear.app/oicrruf/issue/AT-313) | Completar la comprobación de avisos y errores con un lector de pantalla. |
-| [AT-315](https://linear.app/oicrruf/issue/AT-315) | Conciliar las decisiones y repetir los checks antes de publicar. La auditoría en línea de npm reportó cinco avisos en la cadena de SVGO, dos de severidad alta y tres moderada. |
+| [AT-315](https://linear.app/oicrruf/issue/AT-315) | Conciliar las decisiones y repetir los checks antes de publicar. La auditoría en línea de npm reporta cero avisos tras actualizar las dependencias transitivas de SVGO. Consultar la [verificación de dependencias](./dependencias-svg.md). |
 
 Verificación de esta entrega con Node 26.8.2, npm 11.19.1 y Playwright 1.64.1. Las cuatro pruebas unitarias y los seis recorridos sobre el build estático pasaron. WhatsApp se interceptó durante el recorrido.
