@@ -1,0 +1,68 @@
+---
+import Card from "./Card.astro";
+import ConceptPhoto from "./ConceptPhoto.astro";
+import Figure from "./Figure.astro";
+
+const finishes = [
+  {
+    file: "tuberia-emt",
+    alt: "Tubería EMT instalada bajo el alero de una cabaña de madera.",
+    title: "Por fuera: tubería EMT",
+    detail: "Tubo metálico recto y ordenado, con acabado industrial, donde el cable no se puede ocultar.",
+  },
+  {
+    file: "gabinete-red",
+    alt: "Gabinete de red montado en una pared interior.",
+    title: "Por dentro: todo ordenado",
+    detail: "Cables ocultos cuando la estructura lo permite y equipos protegidos en gabinete.",
+  },
+];
+const features = [
+  { icon: "cableado", title: "Cableado", detail: "Revisamos por dónde pasarlo y cómo ordenar el que ya existe." },
+  { icon: "redes", title: "Redes", detail: "Dónde colocar el router y los puntos mesh para cubrir lo que usás." },
+  { icon: "proteccion", title: "Protección de equipos", detail: "Qué conviene para cuidarlos de apagones, picos de voltaje, lluvia y calor." },
+  { icon: "optimizacion", title: "Optimizar lo que ya tenés", detail: "Probamos tu instalación actual y te decimos qué mejorar antes de comprar más." },
+];
+---
+<section class="section finishes" id="acabado" aria-labelledby="titulo-acabado">
+  <div class="container">
+    <h2 class="section-heading" id="titulo-acabado">Nunca vas a ver un cable suelto, sin dañar tu propiedad</h2>
+    <p class="intro">Cuando instalamos nosotros, cada cable queda oculto o protegido dentro de tubería. Si hace falta perforar, lo acordamos antes con vos y sellamos el paso.</p>
+    <ul class="grid grid--figures">
+      {finishes.map(({ file, alt, title, detail }) => (
+        <li>
+          <Card {title}>
+            <Figure slot="media" ratio="16:9">
+              <ConceptPhoto {file} {alt} ratio="16:9" sizes="(min-width: 1440px) 648px, (min-width: 1024px) calc((100vw - 144px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 40px)" />
+            </Figure>
+            <p>{detail}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<section class="section advice" id="asesoria" aria-labelledby="titulo-asesoria">
+  <div class="container">
+    <h2 class="section-heading" id="titulo-asesoria">Asesoramiento completo</h2>
+    <ul class="grid">
+      {features.map(({ icon, title, detail }) => (
+        <li>
+          <Card {title}>
+            <img slot="media" src={`/media/asesoria-${icon}.svg`} alt="" loading="lazy" />
+            <p>{detail}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .finishes { background: var(--rs-color-surface); }
+  .advice { background: var(--rs-color-canvas); }
+  .intro { max-width: 780px; margin: 0 0 var(--rs-space-28); }
+  li p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
+  .finishes :global(article) { padding: 0; overflow: hidden; }
+  .finishes :global(article h3), .finishes li p { margin-inline: var(--rs-space-24); }
+  .finishes li p { margin-bottom: var(--rs-space-24); }
+</style>

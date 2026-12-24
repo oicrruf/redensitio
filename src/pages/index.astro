@@ -7,7 +7,7 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import Plans from "../components/Plans.astro";
-import Card from "../components/Card.astro";
+import Installation from "../components/Installation.astro";
 ---
 <!doctype html>
 <html lang="es-SV">
@@ -22,26 +22,7 @@ import Card from "../components/Card.astro";
     <Header />
     <main id="contenido" tabindex="-1">
       <Hero />
-      <section class="section" id="acabado" aria-labelledby="titulo-acabado">
-        <div class="container">
-          <h2 class="section-heading" id="titulo-acabado">Nunca vas a ver un cable suelto, sin dañar tu propiedad</h2>
-          <ul class="grid grid--figures">
-            <li><h3>Por fuera: tubería EMT</h3></li>
-            <li><h3>Por dentro: todo ordenado</h3></li>
-          </ul>
-        </div>
-      </section>
-      <section class="section" id="asesoria" aria-labelledby="titulo-asesoria">
-        <div class="container">
-          <h2 class="section-heading" id="titulo-asesoria">Asesoramiento completo</h2>
-          <ul class="grid">
-            <li><Card title="Cableado" /></li>
-            <li><Card title="Redes" /></li>
-            <li><Card title="Protección de equipos" /></li>
-            <li><Card title="Optimizar lo que ya tenés" /></li>
-          </ul>
-        </div>
-      </section>
+      <Installation />
       <Plans />
       <QuoteForm />
       <section class="section" id="servicios" tabindex="-1" aria-labelledby="titulo-servicios">
