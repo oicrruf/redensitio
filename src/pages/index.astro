@@ -4,6 +4,7 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/outfit";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
 import Card from "../components/Card.astro";
 ---
 <!doctype html>
@@ -18,11 +19,7 @@ import Card from "../components/Card.astro";
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <Header />
     <main id="contenido" tabindex="-1">
-      <section class="section" id="inicio" tabindex="-1" aria-labelledby="titulo-principal">
-        <div class="container">
-          <h1 id="titulo-principal">Internet donde hoy no llega.</h1>
-        </div>
-      </section>
+      <Hero />
       <section class="section" id="acabado" aria-labelledby="titulo-acabado">
         <div class="container">
           <h2 class="section-heading" id="titulo-acabado">Nunca vas a ver un cable suelto, sin dañar tu propiedad</h2>

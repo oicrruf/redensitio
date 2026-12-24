@@ -106,7 +106,3 @@ ul.grid > li { list-style: none; }
 .control-text--step { font-size: .875rem; font-weight: 600; }
 .control-text--action { font-weight: 600; }
 .control-text--cta { font-size: 1.0625rem; font-weight: 600; }
-
-@media (width >= 1024px) {
-  #inicio { padding-block-start: calc(102px + var(--rs-space-72)); }
-}
