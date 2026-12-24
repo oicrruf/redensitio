@@ -1,5 +1,5 @@
 import { formatUSD } from "./money";
-import { basicInstallationScope, complexInstallationScope, kitPurchase, locationPricing, subscriptionPayment } from "./installation";
+import { basicInstallationScope, complexInstallationScope, kitPurchase, locationPricing, subscriptionPayment, totalConfirmation } from "./installation";
 import { priceByAddress } from "./plans";
 import { calculateEstimate, type Quote } from "./quote";
 
@@ -40,6 +40,7 @@ export function buildQuoteMessage(quote: Quote, selectionSummary: string, locati
     complexInstallationScope,
     ...(estimate.lines.kit.status === "external-purchase" ? [kitPurchase] : []),
     subscriptionPayment,
+    ...(estimate.partial ? [totalConfirmation] : []),
   ].join("\n");
 }
 

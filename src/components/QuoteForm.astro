@@ -6,7 +6,7 @@ import { formatUSD } from "../lib/money";
 import { plans } from "../lib/plans";
 import { quoteLineLabels, quoteLineText } from "../lib/quote-message";
 import { calculateEstimate } from "../lib/quote";
-import { basicInstallationScope, complexInstallationScope, createInstallationQuote, kitPurchase, subscriptionPayment } from "../lib/installation";
+import { basicInstallationScope, complexInstallationScope, createInstallationQuote, kitPurchase, subscriptionPayment, totalConfirmation } from "../lib/installation";
 
 const departments = [
   "Ahuachapán", "Cabañas", "Chalatenango", "Cuscatlán", "La Libertad", "La Paz", "La Unión",
@@ -89,7 +89,7 @@ const initial = calculateEstimate(createInstallationQuote());
         </dl>
         <p class="recurring" hidden data-monthly></p>
         <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-estimate-update></p>
-        <p class="estimate-note">{basicInstallationScope} {complexInstallationScope} {subscriptionPayment}</p>
+        <p class="estimate-note">{basicInstallationScope} {complexInstallationScope} {subscriptionPayment} {totalConfirmation}</p>
       </aside>
     </rs-quote>
   </div>

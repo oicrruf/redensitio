@@ -40,8 +40,8 @@ La consulta oficial residencial mostró un kit Mini a US$100.01 durante la prime
 | Kit propio | El kit figura como «Ya disponible» y no se suma al estimado. | Aprobado cotizar con equipo propio. Cualquier servicio adicional se confirma según el caso. |
 | Kit por comprar o por definir | El equipo figura como «Precio según Starlink». | Aprobado cotizar la instalación sin equipo propio. El cliente compra el kit directamente con Starlink y el importe de compra queda fuera del estimado de Red en Sitio. |
 | Mensualidad y primer mes | La mensualidad de Itinerante aparece como referencia. Residencial muestra «Consultar por dirección». El cotizador y el borrador excluyen el primer mes del estimado inicial con cualquier selección de plan. | Aprobado. Cada cliente elige su plan y gestiona el pago con Starlink. |
-| Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Confirmar cuándo queda listo el total, dado que las instalaciones complejas se definen en la visita técnica. Aprobar ejemplos de kit propio y compra, y visita aplicable y no aplicable. |
-| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El último paso abre el borrador bajo acción expresa. | Aprobar el flujo, contenido exacto del borrador y destinatario. |
+| Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Aprobado confirmar el total después de revisar la ubicación y realizar la visita técnica si aplica. Queda pendiente la aprobación del borrador y del destinatario. |
+| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El último paso abre el borrador bajo acción expresa. | Aprobar el contenido exacto del borrador y el destinatario configurado, +503 7859 0168. |
 
 ## Aprobación parcial aplicada
 
