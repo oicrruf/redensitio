@@ -20,9 +20,20 @@ Se compararon las 12 secciones a 1440 y 390 px con sus nodos de Figma, con las f
 ## Verificación
 
 - Sin desbordamiento horizontal en 320, 390, 768, 1024 y 1440 px. Todas las fotos e iconos de contenido decodificaron y el contraste mínimo medido en el rectángulo de la introducción fue 6.00:1 a 1024 y 10.34:1 a 1440.
-- El enlace de salto, el foco del menú, los enlaces profundos y los errores de Propiedad se verificaron en Chrome. En Safari con VoiceOver activado en Ajustes, el error de Departamento quedó expuesto junto al control. En Chromium se verificaron el foco y la región viva del estimado: al cambiar el kit o la mensualidad, el mensaje incluye el desglose incluso cuando el total sigue igual. La validación de las frases pronunciadas por VoiceOver sigue pendiente porque la sesión no pudo capturar audio ni recuperar la frase del panel de subtítulos.
+- El enlace de salto, el foco del menú, los enlaces profundos y los errores de Propiedad se verificaron en Chrome. En Safari con VoiceOver activado en Ajustes, el error de Departamento quedó expuesto junto al control. En Chromium se verificaron el foco y la región viva del estimado: al cambiar el kit o la mensualidad, el mensaje incluye el desglose incluso cuando el total sigue igual. La prueba manual de VoiceOver confirmó los dos anuncios del cotizador registrados abajo.
 - Se comprobó reflujo a 720 px de ancho CSS, equivalente a un ancho de 1440 px al 200%, y se revisó con reducción de movimiento habilitada. Las cajas pueden crecer con el texto.
 - Los resultados de tipografía de los controles se conservan en [AT-295](./verificacion-at-295.md). Los importes de Figma y el borrador del cotizador quedan sujetos a AT-298 y AT-299.
+
+## Prueba manual con VoiceOver
+
+Prueba ejecutada por el usuario en el [cotizador local](http://127.0.0.1:4321/#cotizar). El usuario reportó el resultado después de escuchar los anuncios en VoiceOver.
+
+| Escenario | Anuncio reportado | Resultado |
+|---|---|---|
+| En Propiedad, dejar Departamento vacío y pulsar Continuar | «Elegí tu departamento para continuar». | Aprobado. VoiceOver leyó la instrucción para corregir el campo. |
+| En Equipo, elegir kit propio | VoiceOver leyó el estimado parcial de US$200 y que el kit estaba disponible. | Aprobado. VoiceOver comunicó el cambio del kit con el mismo importe inicial. |
+
+Esta evidencia es el reporte de la prueba manual. Las comprobaciones automatizadas del foco y de la región viva quedan registradas en la sección anterior.
 
 ## Pendientes antes de publicar
 
@@ -30,7 +41,6 @@ Se compararon las 12 secciones a 1440 y 390 px con sus nodos de Figma, con las f
 |---|---|
 | [AT-298](https://linear.app/oicrruf/issue/AT-298) | Confirmar dominio, contacto, cobertura, condiciones de servicio, garantía y tarifas con fecha de vigencia. Verificar permisos de imágenes y logos. |
 | [AT-299](https://linear.app/oicrruf/issue/AT-299) | Confirmar tarifa y condición de inspección por departamento, costo del kit, tratamiento del primer mes y aprobación del flujo de revisión. El cotizador mantiene esos conceptos pendientes. |
-| [AT-313](https://linear.app/oicrruf/issue/AT-313) | Completar la comprobación de avisos y errores con un lector de pantalla. |
 | [AT-315](https://linear.app/oicrruf/issue/AT-315) | Conciliar las decisiones y repetir los checks antes de publicar. La auditoría en línea de npm reporta cero avisos tras actualizar las dependencias transitivas de SVGO. Consultar la [verificación de dependencias](./dependencias-svg.md). |
 
 Verificación de esta entrega con Node 26.8.2, npm 11.19.1 y Playwright 1.64.1. Las cuatro pruebas unitarias y los seis recorridos sobre el build estático pasaron. WhatsApp se interceptó durante el recorrido.
