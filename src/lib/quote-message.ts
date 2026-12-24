@@ -1,12 +1,12 @@
 import { formatUSD } from "./money";
-import { basicInstallationScope, complexInstallationScope, subscriptionPayment } from "./installation";
+import { basicInstallationScope, complexInstallationScope, kitPurchase, locationPricing, subscriptionPayment } from "./installation";
 import { priceByAddress } from "./plans";
 import { calculateEstimate, type Quote } from "./quote";
 
 export const quoteLineLabels = {
   base: "Instalación base",
   kit: "Kit",
-  travel: "Desplazamiento",
+  travel: "Visita técnica y desplazamiento",
   firstMonth: "Primer mes",
 };
 
@@ -15,6 +15,8 @@ export function quoteLineText(line: ReturnType<typeof calculateEstimate>["lines"
     case "priced": return formatUSD(line.amountUSD);
     case "available": return "Ya disponible";
     case "excluded": return "No aplica";
+    case "external-purchase": return "Precio según Starlink";
+    case "by-location": return locationPricing;
     case "pending": return "Por confirmar";
   }
 }
@@ -36,6 +38,7 @@ export function buildQuoteMessage(quote: Quote, selectionSummary: string, locati
       : quote.planId ? [`Mensualidad: ${priceByAddress}`] : []),
     basicInstallationScope,
     complexInstallationScope,
+    ...(estimate.lines.kit.status === "external-purchase" ? [kitPurchase] : []),
     subscriptionPayment,
   ].join("\n");
 }

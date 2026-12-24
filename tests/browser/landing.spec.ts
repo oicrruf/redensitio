@@ -66,6 +66,7 @@ test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas
   await expect(page).toHaveURL(/#cobertura$/);
   const details = page.locator("#preguntas details");
   await expect(details.first()).toHaveAttribute("open", "");
+  await expect(details.first()).toContainText("Visita técnica y desplazamiento: Consultar según ubicación.");
   await details.nth(1).locator("summary").focus();
   await page.keyboard.press("Space");
   await expect(page.locator("#preguntas details[open]")).toHaveCount(2);
@@ -74,6 +75,7 @@ test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas
   await page.goBack();
   await expect(page).toHaveURL(/#cobertura$/);
   await expect(details.first()).toHaveAttribute("open", "");
+  await expect(details.first()).toContainText("Visita técnica y desplazamiento: Consultar según ubicación.");
 });
 
 test("recorre departamentos y conserva la cotización al editar o copiar", async ({ page, context }) => {
@@ -105,7 +107,7 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   for (const name of departments) {
     await department.selectOption(name);
     await next.click();
-    await expect(quote.locator('[data-amount="travel"]')).toHaveText("Por confirmar");
+    await expect(quote.locator('[data-amount="travel"]')).toHaveText("Consultar según ubicación");
     await quote.getByRole("button", { name: "Volver a Propiedad" }).click();
     await expect(department).toHaveValue(name);
   }
@@ -128,6 +130,9 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await review.click();
   const residentialDraft = new URL((await quote.getByRole("link", { name: "Abrir WhatsApp" }).getAttribute("href"))!).searchParams.get("text");
   expect(residentialDraft).toContain("Mensualidad: Consultar por dirección");
+  expect(residentialDraft).toContain("Kit: Precio según Starlink");
+  expect(residentialDraft).toContain("Si necesitás un kit, lo comprás directamente con Starlink.");
+  expect(residentialDraft).toContain("Visita técnica y desplazamiento: Consultar según ubicación");
   await expect(quote.locator("output")).toHaveText("US$200");
   await quote.getByRole("button", { name: "Editar equipo" }).click();
   await plan.selectOption("itinerante-100");
@@ -147,6 +152,8 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   expect(draft).toContain("Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir");
   expect(draft).toContain("\nEstimado parcial: US$200\n");
   expect(draft).toContain("Primer mes: No aplica");
+  expect(draft).toContain("Kit: Ya disponible");
+  expect(draft).toContain("Visita técnica y desplazamiento: Consultar según ubicación");
   expect(draft).toContain("Incluye mano de obra y materiales básicos.");
   expect(draft).toContain("El alcance y el costo de una instalación compleja se definen en la visita técnica.");
   expect(draft).toContain("gestionás la mensualidad directamente con Starlink");
@@ -161,7 +168,7 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await equipment.selectOption("asesoria");
   await review.click();
   await expect(quote.locator("[data-review-summary]")).toContainText("Quiero asesoría");
-  await expect(quote.locator('[data-amount="kit"]')).toHaveText("Por confirmar");
+  await expect(quote.locator('[data-amount="kit"]')).toHaveText("Precio según Starlink");
 });
 
 test("agrega y quita un punto de referencia sin cambiar el estimado", async ({ page, context }) => {

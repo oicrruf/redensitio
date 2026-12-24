@@ -1,15 +1,15 @@
 ---
-import { baseInstallationUSD, basicInstallationScope, complexInstallationScope, subscriptionPayment } from "../lib/installation";
+import { baseInstallationUSD, basicInstallationScope, complexInstallationScope, kitPurchase, locationPricing, subscriptionPayment } from "../lib/installation";
 import { formatUSD } from "../lib/money";
 
 const faqs = [
   {
     question: "¿Instalan en mi zona?",
-    answer: "Sí, en los 14 departamentos. El desplazamiento de inspección suma US$40 en occidente y US$60 en oriente.",
+    answer: `Sí, en los 14 departamentos. Visita técnica y desplazamiento: ${locationPricing}.`,
   },
   {
     question: "¿Necesito tener el kit?",
-    answer: `No. Te ayudamos a elegirlo y comprarlo. ${subscriptionPayment}`,
+    answer: `Podés cotizar la instalación con o sin equipo propio. ${kitPurchase} ${subscriptionPayment}`,
   },
   {
     question: "¿Qué incluye la instalación base?",

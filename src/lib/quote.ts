@@ -18,6 +18,8 @@ type Amounts = {
 
 export type Quote = QuoteSelection & Amounts & {
   firstMonthApplies: boolean;
+  kitPurchasedSeparately?: boolean;
+  travelPricedByLocation?: boolean;
 };
 
 export function createQuote(baseUSD: number | null): Quote {
@@ -52,7 +54,7 @@ export function updateSelection(current: Quote, next: Partial<QuoteSelection>): 
 
 type EstimateLine =
   | { status: "priced"; amountUSD: number }
-  | { status: "pending" | "available" | "excluded" };
+  | { status: "pending" | "available" | "excluded" | "external-purchase" | "by-location" };
 
 function price(amountUSD: number | null): EstimateLine {
   return amountUSD === null ? { status: "pending" } : { status: "priced", amountUSD };
@@ -61,8 +63,11 @@ function price(amountUSD: number | null): EstimateLine {
 export function calculateEstimate(quote: Quote) {
   const lines = {
     base: price(quote.baseUSD),
-    kit: quote.equipment === "propio" ? { status: "available" } : price(quote.kitUSD),
-    travel: price(quote.travelUSD),
+    kit: quote.equipment === "propio"
+      ? { status: "available" }
+      : quote.kitPurchasedSeparately ? { status: "external-purchase" } : price(quote.kitUSD),
+    travel: quote.travelUSD === null && quote.travelPricedByLocation
+      ? { status: "by-location" } : price(quote.travelUSD),
     firstMonth: quote.firstMonthApplies ? price(quote.firstMonthUSD) : { status: "excluded" },
   } satisfies Record<string, EstimateLine>;
 
@@ -75,6 +80,6 @@ export function calculateEstimate(quote: Quote) {
     lines,
     initialUSD: initialCents / 100,
     monthlyUSD: quote.planId ? quote.monthlyUSD : null,
-    partial: Object.values(lines).some((line) => line.status === "pending"),
+    partial: Object.values(lines).some((line) => line.status === "pending" || line.status === "by-location"),
   };
 }
