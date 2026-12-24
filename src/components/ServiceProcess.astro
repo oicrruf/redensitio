@@ -1,0 +1,53 @@
+---
+import Button from "./Button.astro";
+import Card from "./Card.astro";
+
+const advice = [
+  ["Nos contás", "Qué querés resolver: luces, cámaras, riego, accesos. No hace falta saber de equipos."],
+  ["Te proponemos", "Revisamos tu internet y Wi-Fi y te recomendamos por dónde empezar, según tu presupuesto."],
+  ["Conseguimos los equipos", "Marcas locales, o pedidos por Amazon, Temu y otras tiendas en línea."],
+  ["Instalamos y enseñamos", "Dejamos todo configurado en tu teléfono y te explicamos cómo usarlo."],
+];
+const process = [
+  { icon: "ayuda-1", title: "Nos contás", detail: "Mandás tu ubicación y dónde necesitás señal." },
+  { icon: "proceso-recorrido", title: "Acordamos el recorrido", detail: "Definimos montaje, cableado y materiales antes de perforar." },
+  { icon: "ayuda-4", title: "Instalamos y probamos", detail: "Verificamos todo con vos y te enseñamos a usarlo." },
+];
+---
+<section class="section help" id="ayuda-smart" aria-labelledby="titulo-ayuda-smart">
+  <div class="container">
+    <h2 class="section-heading" id="titulo-ayuda-smart">¿Ya tenés internet y no sabés por dónde empezar?</h2>
+    <p class="intro">Te ayudamos a hacer tu casa inteligente, aunque no hayás contratado tu internet con nosotros.</p>
+    <ol class="grid" role="list">
+      {advice.map(([title, detail], i) => (
+        <li><Card title={`${i + 1}. ${title}`}>
+          <img slot="media" src={`/media/ayuda-${i + 1}.svg`} alt="" loading="lazy" />
+          <p>{detail}</p>
+        </Card></li>
+      ))}
+    </ol>
+    <p class="note">En equipos importados, el tiempo de entrega, los impuestos y la garantía dependen de la tienda. Te lo explicamos antes de comprar.</p>
+    <Button href="#cotizar" glass>Quiero empezar <span aria-hidden="true">→</span></Button>
+  </div>
+</section>
+<section class="section process" id="proceso" aria-labelledby="titulo-proceso">
+  <div class="container">
+    <h2 class="section-heading" id="titulo-proceso">Cómo trabajamos</h2>
+    <ol class="grid grid--three" role="list">
+      {process.map(({ icon, title, detail }, i) => (
+        <li><Card title={`${i + 1}. ${title}`}>
+          <img slot="media" src={`/media/${icon}.svg`} alt="" loading="lazy" />
+          <p>{detail}</p>
+        </Card></li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .help { background: var(--rs-color-canvas); }
+  .process { background: var(--rs-color-surface); }
+  ol { list-style: none; padding: 0; }
+  .intro { margin: 0 0 var(--rs-space-28); }
+  li p { margin: 0; font-size: .9375rem; color: var(--rs-color-secondary); }
+  .note { margin-block: var(--rs-space-16) var(--rs-space-24); color: var(--rs-color-caption); font-size: .875rem; }
+</style>
