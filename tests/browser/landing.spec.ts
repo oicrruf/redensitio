@@ -31,7 +31,12 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
 
   await expect(page.locator("#inicio")).toContainText("Instalación base US$200");
   await expect(page.locator("#inicio")).toContainText("Incluye mano de obra y materiales básicos.");
+  await expect(page.locator("#inicio").getByRole("link", { name: "Empezar cotización" })).toHaveAttribute("href", "#cotizar");
   await expect(page.locator("#precios")).toContainText("gestionás la mensualidad directamente con Starlink");
+  const smartHomeContact = page.locator("#ayuda-smart").getByRole("link", { name: "Consultar Smart Home por WhatsApp" });
+  const smartHomeURL = new URL((await smartHomeContact.getAttribute("href"))!);
+  expect(smartHomeURL.origin + smartHomeURL.pathname).toBe("https://wa.me/50378590168");
+  expect(smartHomeURL.searchParams.get("text")).toBe("Hola, me interesa la asesoría Smart Home. Quisiera automatizar:");
 
   const cover = page.locator("#inicio img");
   await cover.evaluate((img: HTMLImageElement) => img.decode());
@@ -70,7 +75,7 @@ test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas
   await details.nth(1).locator("summary").focus();
   await page.keyboard.press("Space");
   await expect(page.locator("#preguntas details[open]")).toHaveCount(2);
-  await page.locator("#cierre").getByRole("link", { name: /Cotizar por WhatsApp/ }).click();
+  await page.locator("#cierre").getByRole("link", { name: "Empezar cotización" }).click();
   await expect(page).toHaveURL(/#cotizar$/);
   await page.goBack();
   await expect(page).toHaveURL(/#cobertura$/);
@@ -116,10 +121,19 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await review.click();
   await expect(equipment).toBeFocused();
   await expect(plan).toHaveValue("");
+  const planPrice = quote.locator("#quote-plan-price");
+  await expect(planPrice).toBeHidden();
+  await plan.selectOption("residencial-100");
+  await expect(equipment).toHaveAttribute("aria-invalid", "true");
+  await expect(quote.locator("#quote-equipment-error")).toBeVisible();
+  await expect(plan).toHaveAccessibleDescription("Mensualidad: Consultar por dirección");
+  await expect(planPrice).toBeInViewport();
   const estimateUpdate = quote.locator('[data-estimate-update][role="status"]');
   await expect(estimateUpdate).toHaveAttribute("aria-live", "polite");
   await expect(estimateUpdate).toHaveAttribute("aria-atomic", "true");
   await equipment.selectOption("compra");
+  await expect(equipment).not.toHaveAttribute("aria-invalid", "true");
+  await expect(quote.locator("#quote-equipment-error")).toBeHidden();
   await plan.focus();
   await plan.selectOption("residencial-100");
   await expect(plan).toBeFocused();
@@ -138,12 +152,14 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await expect(quote.locator("output")).toHaveText("US$200");
   await quote.getByRole("button", { name: "Editar equipo" }).click();
   await plan.selectOption("itinerante-100");
+  await expect(planPrice).toHaveText("Mensualidad de referencia: US$55/mes");
   await expect(estimateUpdate).toContainText(/Mensualidad de referencia: 55 .* al mes/);
   await expect(quote.locator("[data-monthly]")).toContainText("US$55/mes");
   await expect(quote.locator('[data-amount="firstMonth"]')).toHaveText("No aplica");
   await expect(quote.locator("output")).toHaveText("US$200");
   await equipment.selectOption("propio");
   await plan.selectOption("");
+  await expect(planPrice).toBeHidden();
   await expect(quote.locator('[data-amount="kit"]')).toHaveText("Ya disponible");
   await expect(estimateUpdate).toContainText(/Estimado parcial: 200 .*Kit: Ya disponible.*Plan mensual por definir/);
   await expect(quote.locator("output")).toHaveText("US$200");
