@@ -31,6 +31,7 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
 
   await expect(page.locator("#inicio")).toContainText("Instalación base US$200");
   await expect(page.locator("#inicio")).toContainText("Incluye mano de obra y materiales básicos.");
+  await expect(page.locator("#acabado").getByRole("heading", { level: 2 })).toHaveText("Cables ocultos o protegidos en tubería");
   await expect(page.locator("#inicio").getByRole("link", { name: "Empezar cotización" })).toHaveAttribute("href", "#cotizar");
   await expect(page.locator("#precios")).toContainText("gestionás la mensualidad directamente con Starlink");
   const smartHomeContact = page.locator("#ayuda-smart").getByRole("link", { name: "Consultar Smart Home por WhatsApp" });
@@ -65,6 +66,13 @@ test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas
     await expect(page.getByRole("button", { name: "Cerrar menú" })).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
+    await menu.tap();
+  }
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Cotizar", exact: true }).click();
+  await expect(page).toHaveURL(/#cotizar$/);
+  await expect(page.locator("#cotizar")).toBeFocused();
+  if (viewport!.width < 1024) {
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
     await menu.tap();
   }
   await page.getByRole("link", { name: "Cobertura", exact: true }).click();
@@ -240,8 +248,46 @@ test("permite continuar cuando el navegador rechaza el acceso a la ubicación", 
   await page.goto("/#cotizar");
   const quote = page.locator("rs-quote");
   await quote.getByRole("button", { name: "Usar mi ubicación actual" }).click();
-  await expect(quote.locator("[data-location-status]")).toContainText("Podés continuar sin agregarla.");
+  await expect(quote.locator("[data-location-status]")).toContainText("Podés continuar sin agregarla o pegar un enlace de Google Maps.");
   await quote.getByLabel("Departamento").selectOption("San Salvador");
   await quote.getByRole("button", { name: "Continuar" }).click();
   await expect(quote.getByRole("heading", { name: "¿Ya tenés el equipo?" })).toBeFocused();
+});
+
+test("valida, conserva y permite quitar un enlace pegado de Google Maps", async ({ page }) => {
+  await page.goto("/#cotizar");
+  const quote = page.locator("rs-quote");
+  const maps = quote.getByLabel("Enlace de Google Maps");
+  const next = quote.getByRole("button", { name: "Continuar" });
+  const review = quote.getByRole("button", { name: "Revisar cotización" });
+  const reviewMap = quote.getByRole("link", { name: "Ver en Google Maps" });
+  const whatsapp = quote.getByRole("link", { name: "Abrir WhatsApp" });
+  await quote.getByLabel("Departamento").selectOption("Santa Ana");
+
+  for (const invalid of ["sin enlace", "https://maps.app.goo.gl.example.com/lugar", "https://www.google.com/search?q=mapa"]) {
+    await maps.fill(invalid);
+    await next.click();
+    await expect(maps).toBeFocused();
+    await expect(maps).toHaveAttribute("aria-invalid", "true");
+    await expect(maps).toHaveAccessibleDescription("Pegá un enlace válido de Google Maps o dejá el campo vacío.");
+  }
+
+  const shareLink = "https://maps.app.goo.gl/ejemplo";
+  await maps.fill(shareLink);
+  await expect(maps).not.toHaveAttribute("aria-invalid", "true");
+  await next.click();
+  await quote.getByLabel("Kit de Starlink").selectOption("propio");
+  await review.click();
+  await expect(reviewMap).toHaveAttribute("href", shareLink);
+  expect(new URL((await whatsapp.getAttribute("href"))!).searchParams.get("text")).toContain(`Punto de referencia: ${shareLink}`);
+
+  await quote.getByRole("button", { name: "Editar equipo" }).click();
+  await quote.getByRole("button", { name: "Volver a Propiedad" }).click();
+  await expect(maps).toHaveValue(shareLink);
+  await quote.getByRole("button", { name: "Quitar ubicación" }).click();
+  await expect(maps).toHaveValue("");
+  await next.click();
+  await review.click();
+  await expect(reviewMap).toBeHidden();
+  expect(new URL((await whatsapp.getAttribute("href"))!).searchParams.get("text")).not.toContain("Punto de referencia");
 });
