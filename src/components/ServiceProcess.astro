@@ -1,6 +1,9 @@
 ---
 import Button from "./Button.astro";
 import Card from "./Card.astro";
+import { whatsAppURL } from "../lib/quote-message";
+
+const smartHomeContact = whatsAppURL("Hola, me interesa la asesoría Smart Home. Quisiera automatizar:");
 
 const advice = [
   ["Nos contás", "Qué querés resolver: luces, cámaras, riego, accesos. No hace falta saber de equipos."],
@@ -27,7 +30,7 @@ const process = [
       ))}
     </ol>
     <p class="note">En equipos importados, el tiempo de entrega, los impuestos y la garantía dependen de la tienda. Te lo explicamos antes de comprar.</p>
-    <Button href="#cotizar" glass>Quiero empezar <span aria-hidden="true">→</span></Button>
+    <Button href={smartHomeContact} target="_blank" glass>Consultar Smart Home por WhatsApp <span aria-hidden="true">→</span></Button>
   </div>
 </section>
 <section class="section process" id="proceso" aria-labelledby="titulo-proceso">

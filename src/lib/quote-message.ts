@@ -28,6 +28,6 @@ export function buildQuoteMessage(selectionSummary: string, locationURL: string 
   ].join("\n");
 }
 
-export function quoteWhatsAppURL(message: string): string {
+export function whatsAppURL(message: string): string {
   return `https://wa.me/50378590168?text=${encodeURIComponent(message)}`;
 }

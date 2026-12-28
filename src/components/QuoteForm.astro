@@ -51,10 +51,13 @@ const initial = calculateEstimate(createInstallationQuote());
               <option value="compra">Necesito comprarlo</option>
               <option value="asesoria">Quiero asesoría</option>
             </Select>
-            <Select id="quote-plan" name="plan" label="Plan mensual (opcional)">
-              <option value="">Por definir</option>
-              {plans.map((plan) => <option value={plan.id}>{plan.name}</option>)}
-            </Select>
+            <div class="plan-field">
+              <Select id="quote-plan" name="plan" label="Plan mensual (opcional)">
+                <option value="">Por definir</option>
+                {plans.map((plan) => <option value={plan.id}>{plan.name}</option>)}
+              </Select>
+              <p id="quote-plan-price" hidden></p>
+            </div>
             <p class="explanation">{kitPurchase} Podés cotizar la instalación con o sin equipo propio. Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
             <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
             <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
@@ -100,7 +103,7 @@ const initial = calculateEstimate(createInstallationQuote());
   import { createInstallationQuote } from "../lib/installation";
   import { formatUSD } from "../lib/money";
   import { findPlan, priceByAddress } from "../lib/plans";
-  import { buildQuoteMessage, quoteLineText, quoteWhatsAppURL } from "../lib/quote-message";
+  import { buildQuoteMessage, quoteLineText, whatsAppURL } from "../lib/quote-message";
 
   class QuoteForm extends HTMLElement {
     connectedCallback() {
@@ -118,6 +121,7 @@ const initial = calculateEstimate(createInstallationQuote());
       const locationLink = reviewLocation?.querySelector("a");
       const kit = this.querySelector<HTMLSelectElement>("#quote-equipment");
       const plan = this.querySelector<HTMLSelectElement>("#quote-plan");
+      const planPrice = this.querySelector<HTMLElement>("#quote-plan-price");
       const monthly = this.querySelector<HTMLElement>("[data-monthly]");
       const kitEstimate = this.querySelector<HTMLElement>("[data-amount=kit]");
       const edit = this.querySelector("#quote-edit");
@@ -132,7 +136,7 @@ const initial = calculateEstimate(createInstallationQuote());
       const stepNodes = [...this.querySelectorAll(".steps li")];
       if (!form || !property || !department || !propertyPanel || !equipment ||
           !locate || !removeLocation || !locationStatus || !reviewLocation || !locationLink ||
-          !back || !output || !estimateUpdate || !review || !summary || !kit || !plan || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
+          !back || !output || !estimateUpdate || !review || !summary || !kit || !plan || !planPrice || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
 
       let quote = createInstallationQuote();
       let message = "";
@@ -169,10 +173,15 @@ const initial = calculateEstimate(createInstallationQuote());
         const total = formatUSD(estimate.initialUSD);
         if (output.value !== total) output.value = total;
         kitEstimate.textContent = quoteLineText(estimate.lines.kit);
-        monthly.hidden = quote.planId === null;
-        monthly.textContent = estimate.monthlyUSD === null
+        const monthlyText = estimate.monthlyUSD === null
           ? quote.planId ? `Mensualidad: ${priceByAddress}` : ""
           : `Mensualidad de referencia: ${formatUSD(estimate.monthlyUSD)}/mes`;
+        for (const price of [planPrice, monthly]) {
+          price.textContent = monthlyText;
+          price.hidden = monthlyText === "";
+        }
+        if (monthlyText) plan.setAttribute("aria-describedby", planPrice.id);
+        else plan.removeAttribute("aria-describedby");
 
         if (!announce) return;
         const heading = estimate.partial ? "Estimado parcial" : "Estimado inicial";
@@ -245,8 +254,8 @@ const initial = calculateEstimate(createInstallationQuote());
         if (target === property) setError(property, false);
         if (target === department) setError(department, false);
         if (target === kit || target === plan) {
-          setError(kit, false);
           updateEquipment(true);
+          if (target === kit && quote.equipment) setError(kit, false);
         }
       });
 
@@ -270,7 +279,7 @@ const initial = calculateEstimate(createInstallationQuote());
           if (locationURL) locationLink.href = locationURL;
           else locationLink.removeAttribute("href");
           message = buildQuoteMessage(selectionSummary, locationURL);
-          whatsapp.href = quoteWhatsAppURL(message);
+          whatsapp.href = whatsAppURL(message);
           messageField.value = message;
           copyStatus.textContent = "";
           copyFallback.hidden = true;
@@ -322,6 +331,8 @@ const initial = calculateEstimate(createInstallationQuote());
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rs-space-8); padding: 0; margin: 0 0 var(--rs-space-24); }
   .fields { display: grid; gap: var(--rs-space-16); }
   .fields[hidden] { display: none; }
+  .plan-field { display: grid; gap: var(--rs-space-8); }
+  #quote-plan-price { margin: 0; color: var(--rs-color-caption); font-size: .875rem; }
   .explanation { margin: 0; color: var(--rs-color-secondary); font-size: .9375rem; }
   .back { justify-self: start; min-height: var(--rs-control-44); padding: 0; border: 0; background: none; color: var(--rs-color-link); cursor: pointer; }
   .location { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
