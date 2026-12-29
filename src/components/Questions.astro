@@ -1,5 +1,5 @@
 ---
-import { baseInstallationUSD, basicInstallationScope, complexInstallationScope, kitPurchase, locationPricing, subscriptionPayment } from "../lib/installation";
+import { baseInstallationUSD, basicInstallationScope, complexInstallationScope, equipmentGuidance, locationPricing, materialApproval, subscriptionPayment } from "../lib/installation";
 import { formatUSD } from "../lib/money";
 
 const faqs = [
@@ -9,11 +9,11 @@ const faqs = [
   },
   {
     question: "¿Necesito tener el kit?",
-    answer: `Podés cotizar la instalación con o sin equipo propio. ${kitPurchase} ${subscriptionPayment}`,
+    answer: `${equipmentGuidance} ${subscriptionPayment}`,
   },
   {
     question: "¿Qué incluye la instalación base?",
-    answer: `La instalación base cuesta ${formatUSD(baseInstallationUSD)}. ${basicInstallationScope} ${complexInstallationScope}`,
+    answer: `La instalación base cuesta ${formatUSD(baseInstallationUSD)}. ${basicInstallationScope} ${complexInstallationScope} ${materialApproval}`,
   },
   {
     question: "¿Qué cubre la garantía?",
