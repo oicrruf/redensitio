@@ -14,7 +14,6 @@ export function quoteLineText(line: ReturnType<typeof calculateEstimate>["lines"
     case "priced": return formatUSD(line.amountUSD);
     case "available": return "Ya disponible";
     case "excluded": return "No aplica";
-    case "external-purchase": return "Precio según Starlink";
     case "by-location": return locationPricing;
     case "pending": return "Por confirmar";
   }

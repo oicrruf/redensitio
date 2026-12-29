@@ -38,14 +38,18 @@ La consulta oficial residencial mostró un kit Mini a US$100.01 durante la prime
 | Caso | Comportamiento local verificado | Aprobación necesaria |
 |---|---|---|
 | Kit propio | El kit figura como «Ya disponible» y no se suma al estimado. | Aprobado cotizar con equipo propio. Cualquier servicio adicional se confirma según el caso. |
-| Kit por comprar o por definir | El equipo figura como «Precio según Starlink». | Aprobado cotizar la instalación sin equipo propio. El cliente compra el kit directamente con Starlink y el importe de compra queda fuera del estimado de Red en Sitio. |
+| Kit pendiente o por definir | El equipo figura como «Por confirmar». | La solicitud se puede hacer sin equipo propio. El cotizador deja pendiente el kit y no indica al cliente que lo compre. |
 | Mensualidad y primer mes | La mensualidad de Itinerante aparece como referencia. Residencial muestra «Consultar por dirección». El cotizador excluye el primer mes del estimado inicial con cualquier selección de plan. | Aprobado. Cada cliente elige su plan y gestiona el pago con Starlink. |
 | Total listo para mostrar | La previsión sigue parcial si hay importes aplicables pendientes. | Aprobado confirmar el total después de revisar la ubicación y realizar la visita técnica si aplica. |
-| Flujo y destinatario de la consulta | Equipo permite kit propio, compra o asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El primer contacto es una solicitud de inspección. El último paso abre esa solicitud en WhatsApp para que el cliente la revise y la envíe. Incluye las selecciones y el punto de referencia si se agregó. El estimado y las condiciones comerciales quedan en el cotizador. | El responsable aprobó ambos mensajes de inspección y el destinatario +503 7859 0168 el 24 de diciembre de 2026. Se verificaron ambos mensajes en el cotizador local. |
+| Flujo y destinatario de la consulta | Equipo permite indicar que ya se tiene el kit, que aún no se tiene o que se quiere asesoría. Propiedad permite agregar o quitar la ubicación actual. Si el cliente la agrega, aparece como enlace de mapa en la revisión y en el borrador de WhatsApp. El primer contacto es una solicitud de inspección. El último paso abre esa solicitud en WhatsApp para que el cliente la revise y la envíe. Incluye las selecciones y el punto de referencia si se agregó. El estimado y las condiciones comerciales quedan en el cotizador. | El responsable aprobó ambos mensajes de inspección y el destinatario +503 7859 0168 el 24 de diciembre de 2026. Se verificaron ambos mensajes en el cotizador local. |
 
 ## Aprobación parcial aplicada
 
 El usuario aprobó para AT-298 la consulta por dirección en ambos planes residenciales y las referencias itinerantes de US$55 y US$105 con la fecha de la consulta oficial. El usuario también confirmó que la base de US$200 incluye mano de obra y materiales básicos y que el alcance y costo de las instalaciones complejas se definen en la visita técnica. Para AT-299 confirmó que cada cliente elige su plan y gestiona su mensualidad con Starlink. El cotizador excluye el primer mes del estimado inicial.
+
+## Inspección y aprobación de materiales
+
+El responsable confirmó en AT-318 que Red en Sitio determina los materiales durante la inspección y envía la propuesta para aprobación. Red en Sitio compra los materiales después de que el cliente aprueba la propuesta. El cliente puede solicitar la inspección con o sin equipo propio. Si aún no tiene el kit, el cotizador lo deja como «Por confirmar».
 
 ## Qué desbloquea AT-315
 

@@ -6,7 +6,7 @@ import { formatUSD } from "../lib/money";
 import { plans } from "../lib/plans";
 import { quoteLineLabels, quoteLineText } from "../lib/quote-message";
 import { calculateEstimate } from "../lib/quote";
-import { basicInstallationScope, complexInstallationScope, createInstallationQuote, kitPurchase, subscriptionPayment, totalConfirmation } from "../lib/installation";
+import { basicInstallationScope, complexInstallationScope, createInstallationQuote, equipmentGuidance, materialApproval, subscriptionPayment, totalConfirmation } from "../lib/installation";
 
 const departments = [
   "Ahuachapán", "Cabañas", "Chalatenango", "Cuscatlán", "La Libertad", "La Paz", "La Unión",
@@ -55,7 +55,7 @@ const initial = calculateEstimate(createInstallationQuote());
             <Select id="quote-equipment" name="equipment" label="Kit de Starlink" required validationMessage="Elegí una opción para el kit.">
               <option value="">Elegí uno</option>
               <option value="propio">Ya tengo el kit</option>
-              <option value="compra">Necesito comprarlo</option>
+              <option value="compra">Aún no tengo el kit</option>
               <option value="asesoria">Quiero asesoría</option>
             </Select>
             <div class="plan-field">
@@ -65,13 +65,14 @@ const initial = calculateEstimate(createInstallationQuote());
               </Select>
               <p id="quote-plan-price" hidden></p>
             </div>
-            <p class="explanation">Podés pedir orientación antes de comprar el kit. Si ya lo tenés, consultanos qué trabajos o materiales puede requerir tu instalación. {kitPurchase} Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
+            <p class="explanation">{equipmentGuidance} Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
             <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
             <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
           </div>
           <div data-review-panel class="fields" hidden>
             <h3 tabindex="-1">Solicitá una inspección</h3>
             <p class="explanation">Revisamos tu ubicación para confirmar qué necesita la instalación y si hace falta una visita técnica. Si aplica, consultá el costo de la visita y el desplazamiento según tu ubicación.</p>
+            <p class="explanation">{materialApproval}</p>
             <p data-review-summary class="explanation"></p>
             <p class="explanation" data-review-location hidden>
               Punto de referencia · <a target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>

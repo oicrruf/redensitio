@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import Card from "./Card.astro";
+import { materialApproval } from "../lib/installation";
 import { whatsAppURL } from "../lib/quote-message";
 
 const smartHomeContact = whatsAppURL("Hola, me interesa la asesoría Smart Home. Quisiera automatizar:");
@@ -13,7 +14,7 @@ const advice = [
 ];
 const process = [
   { icon: "ayuda-1", title: "Nos contás", detail: "Mandás tu ubicación y dónde necesitás señal." },
-  { icon: "proceso-recorrido", title: "Acordamos el recorrido", detail: "Definimos montaje, cableado y materiales antes de perforar." },
+  { icon: "proceso-recorrido", title: "Acordamos el recorrido", detail: `Revisamos el montaje y el cableado. ${materialApproval}` },
   { icon: "ayuda-4", title: "Instalamos y probamos", detail: "Verificamos todo con vos y te enseñamos a usarlo." },
 ];
 ---
