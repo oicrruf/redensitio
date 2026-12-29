@@ -2,7 +2,7 @@
 import Button from "./Button.astro";
 import HeroPhoto from "./HeroPhoto.astro";
 import { formatUSD } from "../lib/money";
-import { baseInstallationUSD, basicInstallationScope } from "../lib/installation";
+import { baseInstallationUSD, basicInstallationScope, materialApproval } from "../lib/installation";
 
 const guarantees = [
   { title: "90 días", detail: "Garantía de instalación por escrito", short: "Garantía 90 días" },
@@ -28,6 +28,7 @@ const guarantees = [
         </div>
         <Button href="#cotizar" glass>Empezar cotización <span aria-hidden="true">→</span></Button>
       </div>
+      <p class="approval-note">{materialApproval}</p>
     </div>
     <ul class="guarantees" aria-label="Condiciones del servicio">
       {guarantees.map(({ title, detail, short }, index) => (
@@ -64,6 +65,7 @@ const guarantees = [
   .intro { max-width: 480px; line-height: 1.5; }
   h1 { max-width: 640px; }
   .actions { display: grid; gap: var(--rs-space-12); }
+  .approval-note { max-inline-size: 27rem; font-size: .875rem; color: var(--rs-color-body); }
   .price strong { font: 700 1.375rem / 1.2 "Space Grotesk Variable", sans-serif; color: var(--rs-color-heading); }
   .price p { margin-top: var(--rs-space-6); color: var(--rs-color-caption); font-size: .8125rem; }
   .guarantees {

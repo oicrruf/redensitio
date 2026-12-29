@@ -34,6 +34,7 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
   await expect(page.locator("#inicio")).toContainText("Incluye mano de obra y materiales básicos.");
   await expect(page.locator("#acabado").getByRole("heading", { level: 2 })).toHaveText("Cables ocultos o protegidos en tubería");
   await expect(page.locator("#inicio").getByRole("link", { name: "Empezar cotización" })).toHaveAttribute("href", "#cotizar");
+  await expect(page.locator("#inicio .actions + p")).toHaveText("En la inspección definimos qué materiales hacen falta. Te pasamos la propuesta y los compramos después de que la aprobés.");
   await expect(page.locator("#precios")).toContainText("gestionás la mensualidad directamente con Starlink");
   const smartHomeContact = page.locator("#ayuda-smart").getByRole("link", { name: "Consultar Smart Home por WhatsApp" });
   const smartHomeURL = new URL((await smartHomeContact.getAttribute("href"))!);
@@ -49,7 +50,8 @@ test("sirve la landing estática con un DOM, imágenes adaptables y enlaces vál
     await image.evaluate((img: HTMLImageElement) => img.decode());
     await expect(image).toHaveAttribute("alt");
   }
-  await expect(page.locator('#pie a[href^="mailto:"]')).toHaveAttribute("href", "mailto:cotiza@redensitio.com");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator("#pie .contact a")).toHaveCount(1);
   await expect(page.locator('#pie a[href^="https://wa.me/"]')).toHaveAttribute("href", "https://wa.me/50378590168");
   expect(errors).toEqual([]);
 });
