@@ -15,7 +15,7 @@ const departments = [
 const steps = ["1. Propiedad", "2. Equipo", "3. Enviar"];
 const initial = calculateEstimate(createInstallationQuote());
 ---
-<section id="cotizar" class="section quote" aria-labelledby="titulo-cotizar">
+<section id="cotizar" class="section quote" tabindex="-1" aria-labelledby="titulo-cotizar">
   <div class="container">
     <h2 id="titulo-cotizar" class="section-heading">Tu cotización en tres pasos</h2>
     <rs-quote class="quote-layout">
@@ -36,9 +36,16 @@ const initial = calculateEstimate(createInstallationQuote());
             </Select>
             <fieldset class="location">
               <legend>Punto de referencia (opcional)</legend>
-              <p class="explanation" id="quote-location-help">Si estás en el lugar, podés agregar tu ubicación al borrador de WhatsApp.</p>
-              <button type="button" class="back" id="quote-locate" aria-describedby="quote-location-help">Usar mi ubicación actual</button>
-              <button type="button" class="back" id="quote-remove-location" hidden>Quitar ubicación</button>
+              <p class="explanation" id="quote-location-help">Pegá el enlace del lugar o usá tu ubicación actual si estás ahí.</p>
+              <div class="location-field">
+                <label for="quote-maps">Enlace de Google Maps</label>
+                <input id="quote-maps" type="url" class="control-text" placeholder="https://maps.app.goo.gl/…" spellcheck="false" />
+                <p class="explanation location-error" id="quote-maps-error" hidden>Pegá un enlace válido de Google Maps o dejá el campo vacío.</p>
+              </div>
+              <div class="location-actions">
+                <button type="button" class="back" id="quote-locate" aria-describedby="quote-location-help">Usar mi ubicación actual</button>
+                <button type="button" class="back" id="quote-remove-location" hidden>Quitar ubicación</button>
+              </div>
               <p class="explanation" role="status" data-location-status></p>
             </fieldset>
             <Button variant="action" type="submit" wide>Continuar</Button>
@@ -105,6 +112,25 @@ const initial = calculateEstimate(createInstallationQuote());
   import { findPlan, priceByAddress } from "../lib/plans";
   import { buildQuoteMessage, quoteLineText, whatsAppURL } from "../lib/quote-message";
 
+  function googleMapsLink(value: string): string | null {
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      return null;
+    }
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
+
+    const { hostname, pathname } = url;
+    const mapsPath = pathname === "/maps" || pathname.startsWith("/maps/");
+    const isMapsPage =
+      ((hostname === "www.google.com" || hostname === "google.com") && mapsPath) ||
+      (hostname === "maps.google.com" && (pathname === "/" || mapsPath));
+    const isShareLink = (hostname === "maps.app.goo.gl" && pathname.length > 1) ||
+      (hostname === "goo.gl" && pathname.startsWith("/maps/") && pathname.length > "/maps/".length);
+    return isMapsPage || isShareLink ? url.href : null;
+  }
+
   class QuoteForm extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector("form");
@@ -115,6 +141,7 @@ const initial = calculateEstimate(createInstallationQuote());
       const review = this.querySelector<HTMLElement>("[data-review-panel]");
       const summary = this.querySelector<HTMLElement>("[data-review-summary]");
       const locate = this.querySelector<HTMLButtonElement>("#quote-locate");
+      const maps = this.querySelector<HTMLInputElement>("#quote-maps");
       const removeLocation = this.querySelector<HTMLButtonElement>("#quote-remove-location");
       const locationStatus = this.querySelector<HTMLElement>("[data-location-status]");
       const reviewLocation = this.querySelector<HTMLElement>("[data-review-location]");
@@ -135,18 +162,19 @@ const initial = calculateEstimate(createInstallationQuote());
       const estimateUpdate = this.querySelector<HTMLElement>("[data-estimate-update]");
       const stepNodes = [...this.querySelectorAll(".steps li")];
       if (!form || !property || !department || !propertyPanel || !equipment ||
-          !locate || !removeLocation || !locationStatus || !reviewLocation || !locationLink ||
+          !locate || !maps || !removeLocation || !locationStatus || !reviewLocation || !locationLink ||
           !back || !output || !estimateUpdate || !review || !summary || !kit || !plan || !planPrice || !monthly || !kitEstimate || !edit || !whatsapp || !copy || !copyStatus || !copyFallback || !messageField) return;
 
       let quote = createInstallationQuote();
       let message = "";
       let locationURL: string | null = null;
+      let locationRequest = 0;
       const spokenUSD = new Intl.NumberFormat("es-SV", {
         style: "currency", currency: "USD", currencyDisplay: "name",
         minimumFractionDigits: 0, maximumFractionDigits: 2,
       });
 
-      const setError = (field: HTMLSelectElement, invalid: boolean) => {
+      const setError = (field: HTMLSelectElement | HTMLInputElement, invalid: boolean) => {
         const error = this.querySelector<HTMLElement>(`#${field.id}-error`);
         if (error) error.hidden = !invalid;
         if (invalid) {
@@ -205,44 +233,59 @@ const initial = calculateEstimate(createInstallationQuote());
         return valid && (plan.value === "" || !!selectedPlan);
       };
 
+      const stopLocating = () => {
+        locationRequest += 1;
+        locate.removeAttribute("aria-disabled");
+        locationStatus.textContent = "";
+      };
+
+      maps.addEventListener("input", () => {
+        stopLocating();
+        setError(maps, false);
+        locate.hidden = false;
+        removeLocation.hidden = maps.value.trim() === "";
+      });
+
       locate.addEventListener("click", () => {
         if (locate.getAttribute("aria-disabled") === "true") return;
 
-        const unavailable = "No pudimos obtener tu ubicación. Podés continuar sin agregarla.";
+        const unavailable = "No pudimos obtener tu ubicación. Podés continuar sin agregarla o pegar un enlace de Google Maps.";
         if (!navigator.geolocation) {
           locationStatus.textContent = unavailable;
           return;
         }
 
+        const request = ++locationRequest;
         locate.setAttribute("aria-disabled", "true");
         locationStatus.textContent = "Buscando tu ubicación…";
         navigator.geolocation.getCurrentPosition(
           ({ coords }) => {
-            locate.removeAttribute("aria-disabled");
-            if (propertyPanel.hidden) {
-              locationStatus.textContent = "";
-              return;
-            }
+            if (request !== locationRequest) return;
+            stopLocating();
 
             const map = new URL("https://www.google.com/maps/search/");
             map.searchParams.set("api", "1");
             map.searchParams.set("query", `${coords.latitude},${coords.longitude}`);
-            locationURL = map.href;
+            maps.value = map.href;
+            setError(maps, false);
             locationStatus.textContent = "Ubicación agregada.";
             removeLocation.hidden = false;
             if (document.activeElement === locate) removeLocation.focus();
             locate.hidden = true;
           },
           () => {
-            locate.removeAttribute("aria-disabled");
-            locationStatus.textContent = propertyPanel.hidden ? "" : unavailable;
+            if (request !== locationRequest) return;
+            stopLocating();
+            locationStatus.textContent = unavailable;
           },
           { enableHighAccuracy: true, timeout: 10000 },
         );
       });
 
       removeLocation.addEventListener("click", () => {
-        locationURL = null;
+        stopLocating();
+        maps.value = "";
+        setError(maps, false);
         locate.hidden = false;
         locate.focus();
         removeLocation.hidden = true;
@@ -296,6 +339,16 @@ const initial = calculateEstimate(createInstallationQuote());
           (validProperty ? department : property).focus();
           return;
         }
+        const pastedLink = maps.value.trim();
+        const point = pastedLink ? googleMapsLink(pastedLink) : null;
+        const invalidLink = pastedLink !== "" && point === null;
+        setError(maps, invalidLink);
+        if (invalidLink) {
+          maps.focus();
+          return;
+        }
+        stopLocating();
+        locationURL = point;
         quote = updateSelection(quote, { property: propertyValue as Property, department: department.value });
         refresh();
         show(1);
@@ -337,6 +390,20 @@ const initial = calculateEstimate(createInstallationQuote());
   .back { justify-self: start; min-height: var(--rs-control-44); padding: 0; border: 0; background: none; color: var(--rs-color-link); cursor: pointer; }
   .location { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
   .location legend { padding: 0; margin-bottom: var(--rs-space-4); font-weight: 600; color: var(--rs-color-heading); }
+  .location-field { display: grid; gap: var(--rs-space-8); margin-top: var(--rs-space-12); font-size: .875rem; }
+  .location-field input {
+    min-inline-size: 0;
+    min-block-size: var(--rs-control-48);
+    padding: var(--rs-space-8) var(--rs-space-16);
+    color: var(--rs-color-heading);
+    background: var(--rs-color-canvas);
+    border: 1px solid var(--rs-color-muted);
+    border-radius: var(--rs-radius-2);
+  }
+  .location-field input::placeholder { color: var(--rs-color-caption); }
+  .location-field input[aria-invalid="true"] { border-color: var(--rs-color-error); }
+  .location-field .location-error { color: var(--rs-color-error); }
+  .location-actions { display: flex; flex-wrap: wrap; column-gap: var(--rs-space-16); }
   .location button[aria-disabled="true"] { cursor: wait; }
   .location button[hidden], [data-review-location][hidden] { display: none; }
   [data-review-location] a { color: var(--rs-color-link); }
