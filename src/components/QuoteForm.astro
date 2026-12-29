@@ -36,7 +36,7 @@ const initial = calculateEstimate(createInstallationQuote());
             </Select>
             <fieldset class="location">
               <legend>Punto de referencia (opcional)</legend>
-              <p class="explanation" id="quote-location-help">Pegá el enlace del lugar o usá tu ubicación actual si estás ahí.</p>
+              <p class="explanation" id="quote-location-help">Podés continuar sin un punto exacto. Si querés agregarlo, pegá el enlace del lugar o usá tu ubicación actual si estás ahí.</p>
               <div class="location-field">
                 <label for="quote-maps">Enlace de Google Maps</label>
                 <input id="quote-maps" type="url" class="control-text" placeholder="https://maps.app.goo.gl/…" spellcheck="false" />
@@ -65,17 +65,18 @@ const initial = calculateEstimate(createInstallationQuote());
               </Select>
               <p id="quote-plan-price" hidden></p>
             </div>
-            <p class="explanation">{kitPurchase} Podés cotizar la instalación con o sin equipo propio. Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
+            <p class="explanation">Podés pedir orientación antes de comprar el kit. Si ya lo tenés, consultanos qué trabajos o materiales puede requerir tu instalación. {kitPurchase} Starlink confirma disponibilidad según tu dirección. {subscriptionPayment}</p>
             <Button variant="action" type="submit" wide>Revisar cotización <span aria-hidden="true">→</span></Button>
             <button type="button" class="back" id="quote-back">← Volver a Propiedad</button>
           </div>
           <div data-review-panel class="fields" hidden>
             <h3 tabindex="-1">Solicitá una inspección</h3>
+            <p class="explanation">Revisamos tu ubicación para confirmar qué necesita la instalación y si hace falta una visita técnica. Si aplica, consultá el costo de la visita y el desplazamiento según tu ubicación.</p>
             <p data-review-summary class="explanation"></p>
             <p class="explanation" data-review-location hidden>
               Punto de referencia · <a target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
             </p>
-            <p class="explanation">Revisá tu solicitud de inspección en WhatsApp antes de enviarla.</p>
+            <p class="explanation">WhatsApp abre un borrador que podés revisar antes de enviarlo. Si hace falta una visita, la coordinamos después.</p>
             <Button href="#cotizar" target="_blank" variant="action" id="open-whatsapp" wide>Abrir WhatsApp <span aria-hidden="true">→</span></Button>
             <Button variant="action" id="copy-quote">Copiar mensaje</Button>
             <p class="explanation" role="status" data-copy-status></p>

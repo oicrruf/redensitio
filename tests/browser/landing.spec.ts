@@ -124,8 +124,10 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
     await quote.getByRole("button", { name: "Volver a Propiedad" }).click();
     await expect(department).toHaveValue(name);
   }
+  await expect(quote.getByText(/Podés continuar sin un punto exacto/)).toBeVisible();
   await department.selectOption("Santa Ana");
   await next.click();
+  await expect(quote.getByText(/Podés pedir orientación antes de comprar el kit/)).toContainText("consultanos qué trabajos o materiales puede requerir tu instalación");
   await review.click();
   await expect(equipment).toBeFocused();
   await expect(plan).toHaveValue("");
@@ -179,7 +181,8 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
     "Hola, quisiera solicitar una inspección para instalar Starlink.",
     "Casa o rancho propio · Santa Ana · Ya tengo el kit · Plan por definir",
   ].join("\n"));
-  await expect(quote.getByText("Revisá tu solicitud de inspección en WhatsApp antes de enviarla.")).toBeVisible();
+  await expect(quote.getByText(/Revisamos tu ubicación para confirmar qué necesita la instalación/)).toContainText("Si aplica, consultá el costo de la visita y el desplazamiento según tu ubicación.");
+  await expect(quote.getByText(/WhatsApp abre un borrador/)).toHaveText("WhatsApp abre un borrador que podés revisar antes de enviarlo. Si hace falta una visita, la coordinamos después.");
   await expect(quote.locator(".estimate")).toContainText("Confirmamos el total después de revisar la ubicación y realizar la visita técnica si aplica.");
   expect(url.search).toBe("?text=" + encodeURIComponent(draft));
   expect(external).toHaveLength(0);
