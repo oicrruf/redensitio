@@ -84,7 +84,7 @@ test("navega por teclado, anclas, FAQ y el historial sin cerrar otras respuestas
   await details.nth(1).locator("summary").focus();
   await page.keyboard.press("Space");
   await expect(page.locator("#preguntas details[open]")).toHaveCount(2);
-  await expect(details.nth(1)).toContainText("Podés solicitar la inspección con o sin equipo propio.");
+  await expect(details.nth(1)).toContainText("Si te falta el kit, lo compramos por vos.");
   await details.nth(2).locator("summary").click();
   await expect(details.nth(2)).toContainText("Te pasamos la propuesta y los compramos después de que la aprobés.");
   await page.locator("#cierre").getByRole("link", { name: "Empezar cotización" }).click();
@@ -131,7 +131,7 @@ test("recorre departamentos y conserva la cotización al editar o copiar", async
   await expect(quote.getByText(/Podés continuar sin un punto exacto/)).toBeVisible();
   await department.selectOption("Santa Ana");
   await next.click();
-  await expect(quote.getByText(/Podés solicitar la inspección con o sin equipo propio/)).toContainText("Si ya tenés el kit, indicalo en el cotizador.");
+  await expect(quote.getByText(/Podés solicitar la inspección con o sin equipo propio/)).toContainText("Si te falta el kit, lo compramos por vos.");
   await review.click();
   await expect(equipment).toBeFocused();
   await expect(plan).toHaveValue("");
